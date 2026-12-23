@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muskan Kumari | Embedded Systems & IoT Engineer</title>
+<meta name="description" content="Portfolio of Muskan Kumari, an Electronics and Communication Engineering graduate from Patna working on embedded systems, IoT and PCB design.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muskan Kumari | Embedded Systems & IoT Engineer">
+<meta property="og:description" content="ECE graduate building IoT prototypes, ESP32/Arduino firmware and OrCAD PCB designs.">
+<meta property="og:image" content="photo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e0720">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0720'/%3E%3Cpath d='M10 40h14l8-16h22' fill='none' stroke='%23b57bff' stroke-width='5'/%3E%3Ccircle cx='54' cy='24' r='5' fill='%23f0c25a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0720;--panel:#170d2e;--line:#2d1d54;--cy:#b57bff;--gold:#f0c25a;--tx:#ece4fa;--mut:#b4a6d0;--hd:'Chakra Petch','Segoe UI',sans-serif;--bd:'IBM Plex Sans','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 var(--bd);overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+a{color:var(--cy)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--hd);line-height:1.2}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1.6rem;display:flex;align-items:center;gap:.8rem}
+h2::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,var(--cy),transparent);max-width:220px}
+section{padding:80px 20px}
+.wrap{max-width:1050px;margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(14,7,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.brand{font:700 1.2rem var(--hd);color:var(--tx);text-decoration:none}
+.brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-left:5px;box-shadow:0 0 8px var(--gold)}
+nav ul{display:flex;gap:4px;list-style:none;padding:0}
+nav ul a{display:block;padding:6px 12px;border-radius:6px;color:var(--mut);text-decoration:none;font-size:.95rem}
+nav ul a:hover{color:var(--tx)}
+nav ul a.on{color:var(--cy);box-shadow:inset 0 -2px var(--cy)}
+#mb{display:none;background:none;border:1px solid var(--line);color:var(--tx);padding:6px 12px;border-radius:6px;font:inherit}
+.hero{min-height:calc(100vh - 56px);display:flex;align-items:center;padding-top:40px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;column-gap:48px;align-items:start}.hero .wrap>*{grid-column:1}.hero .frame{grid-column:2;grid-row:1/span 6;align-self:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:700}
+.role{font:600 clamp(1.1rem,3vw,1.5rem) var(--hd);color:var(--cy);margin:.6rem 0 1rem;min-height:1.6em}
+.role b{display:inline-block;width:2px;height:1.1em;background:var(--cy);vertical-align:-3px;margin-left:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero p{color:var(--mut);max-width:52ch}
+.obj{border-left:3px solid var(--gold);padding:12px 16px;background:rgba(23,13,46,.88);border-radius:0 6px 6px 0;max-width:56ch}.obj b{font:600 1.05rem var(--hd);color:var(--gold)}.obj p{margin-top:4px}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:18px;max-width:580px}.quick a{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:rgba(23,13,46,.88);color:var(--tx);text-decoration:none;font:600 .95rem var(--hd);transition:border-color .2s,box-shadow .2s}.quick a small{display:block;font:400 .78rem var(--bd);color:var(--mut)}.quick a:hover{border-color:var(--cy);box-shadow:0 0 12px rgba(181,123,255,.35)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:1.8rem}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font:600 1rem var(--hd);text-decoration:none;border:1px solid var(--cy);color:var(--cy);cursor:pointer;background:transparent;transition:box-shadow .25s,background .25s}
+.btn.p{background:var(--cy);color:#12062a}
+.btn:hover{box-shadow:0 0 18px rgba(181,123,255,.55)}
+.frame{position:relative;max-width:340px;margin:auto;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:3px;background:#24154a}
+.frame i{position:absolute;width:16px;height:16px;border:2px solid var(--cy)}
+.frame i:nth-of-type(1){top:-2px;left:-2px;border-right:0;border-bottom:0}
+.frame i:nth-of-type(2){top:-2px;right:-2px;border-left:0;border-bottom:0}
+.frame i:nth-of-type(3){bottom:-2px;left:-2px;border-right:0;border-top:0}
+.frame i:nth-of-type(4){bottom:-2px;right:-2px;border-left:0;border-top:0}
+.frame span{position:absolute;right:26px;bottom:26px;background:rgba(14,7,32,.85);color:var(--gold);font:600 .8rem var(--hd);padding:3px 9px;border-radius:3px}
+.card{background:rgba(23,13,46,.88);border:1px solid var(--line);border-radius:6px;padding:22px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.edu h3{font-size:1.1rem}.edu small{color:var(--gold);font-family:var(--hd)}.edu p{color:var(--mut);font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:26px 0}
+.stat{border-left:3px solid var(--cy);padding:6px 16px}
+.stat b{display:block;font:700 2.6rem var(--hd);color:var(--cy)}.stat span{color:var(--mut);font-size:.95rem}
+.ach{list-style:none;padding:0;display:grid;gap:10px}
+.ach li{padding-left:22px;position:relative;color:var(--mut)}
+.ach li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:rgba(181,123,255,.07);color:var(--tx);padding:3px 11px;border-radius:99px;font-size:.88rem}
+.skills h3{font-size:1.1rem;color:var(--cy)}
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:7px;top:0;width:2px;height:0;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.ti{position:relative;margin-bottom:20px}
+.ti::before{content:"";position:absolute;left:-30px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.4s}
+.ti.in::before{border-color:var(--cy);background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.ti h3{font-size:1.08rem}.ti small{color:var(--gold);font-family:var(--hd)}.ti p{color:var(--mut);font-size:.95rem;margin-top:6px}
+.proj{display:flex;flex-direction:column}
+.proj h3{font-size:1.2rem}.proj small{color:var(--gold);font-family:var(--hd)}
+.proj p{color:var(--mut);font-size:.95rem;margin:8px 0}
+.flow{display:flex;flex-direction:column;align-items:center;margin:12px 0;padding:16px 12px;border:1px solid var(--line);border-radius:10px;background:radial-gradient(circle at 50% 0,rgba(181,123,255,.16),transparent 70%)}
+.fh{font:600 .95rem var(--hd);color:var(--gold);margin-bottom:12px;align-self:flex-start}
+.node{display:flex;align-items:center;gap:12px;width:100%;max-width:290px;border:1px solid rgba(181,123,255,.5);background:linear-gradient(135deg,rgba(181,123,255,.2),rgba(240,194,90,.06));padding:10px 12px;border-radius:10px;animation:lit calc(var(--n)*1.3s) ease-in-out infinite;animation-delay:calc(var(--i)*1.3s)}
+.node b{font:600 .92rem var(--hd)}.node small{display:block;color:var(--mut);font-size:.78rem}
+.ic{position:relative;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#b57bff);color:#fff}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ficon svg{animation:pr 1.8s ease-in-out infinite}.ficon::after{content:"";position:absolute;inset:0;border:2px solid var(--gold);border-radius:50%;animation:rg 1.8s ease-out infinite}
+@keyframes pr{0%,100%{transform:scale(1)}40%{transform:scale(.75)}}@keyframes rg{0%,40%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes lit{0%,16%{border-color:var(--gold);box-shadow:0 0 18px rgba(240,194,90,.5)}32%,100%{border-color:rgba(181,123,255,.5);box-shadow:none}}
+.wire{position:relative;width:3px;height:34px;background:repeating-linear-gradient(to bottom,var(--cy) 0 6px,transparent 6px 12px);background-size:100% 12px;animation:dsh .7s linear infinite;margin-bottom:8px}
+.wire::after{content:"";position:absolute;left:-5px;bottom:-9px;width:0;height:0;border-left:6.5px solid transparent;border-right:6.5px solid transparent;border-top:10px solid var(--cy)}
+@keyframes dsh{to{background-position:0 12px}}
+.proj .btn{align-self:flex-start;margin-top:auto;padding:7px 16px;font-size:.9rem}
+.lab-note{color:var(--gold);font:600 .9rem var(--hd);border:1px dashed var(--gold);display:inline-block;padding:3px 12px;border-radius:4px;margin-bottom:14px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.bin{border:1px solid var(--line);border-radius:6px;padding:14px;background:rgba(14,7,32,.6)}
+.bin.al{border-color:var(--gold);box-shadow:0 0 14px rgba(240,194,90,.3)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:var(--cy);transition:width .4s,background .3s}
+.bin.al .bar div{background:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--cy)}
+.bin small{color:var(--mut)}
+.route{margin-top:16px;padding:14px;border-left:3px solid var(--gold);background:rgba(240,194,90,.07)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chat{max-width:640px}
+.log{height:240px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.m{padding:8px 13px;border-radius:8px;max-width:85%;font-size:.95rem}
+.m.u{align-self:flex-end;background:var(--cy);color:#12062a}.m.b{background:var(--line)}
+.chat form,.cf{display:flex;gap:8px;margin-top:10px}
+input,textarea{width:100%;background:#120a26;border:1px solid var(--line);color:var(--tx);padding:11px 13px;border-radius:6px;font:inherit}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sug button{background:none;border:1px solid var(--line);color:var(--mut);padding:3px 10px;border-radius:99px;cursor:pointer;font:inherit;font-size:.85rem}
+.sug button:hover{color:var(--cy);border-color:var(--cy)}
+.ct{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.links{list-style:none;padding:0;display:grid;gap:12px}
+.cf{flex-direction:column}
+#st{min-height:1.4em;color:var(--gold)}
+footer{padding:40px 20px 24px;text-align:center;color:var(--mut);font-size:.9rem}
+footer svg{width:100%;max-width:700px;height:70px;display:block;margin:0 auto 14px}
+@media(max-width:780px){
+.hero .wrap,.ct{grid-template-columns:1fr}
+.hero .frame{grid-column:1;grid-row:auto;order:1;max-width:240px;margin:24px auto 4px}.quick{order:2}.btns{order:3}
+#mb{display:block}
+nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 20px;border-bottom:1px solid var(--line)}
+nav ul.open{display:flex}
+section{padding:60px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+section:nth-of-type(even){background:linear-gradient(180deg,rgba(181,123,255,.07),transparent 70%)}
+h2 .ic{width:42px;height:42px;box-shadow:0 0 14px rgba(181,123,255,.5)}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem)}
+.frame{box-shadow:0 0 44px rgba(181,123,255,.28)}
+.obj .chips{margin-top:12px}.obj .chip{border-color:var(--gold);color:var(--gold);background:rgba(240,194,90,.08)}
+.edu{border-top:3px solid var(--cy)}
+.stat{background:rgba(23,13,46,.88);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:8px;padding:14px 16px}.stat b{text-shadow:0 0 14px rgba(181,123,255,.6)}
+.sk{position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.sk::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cy),var(--gold))}
+.sk:hover{transform:translateY(-4px);border-color:var(--cy);box-shadow:0 8px 26px rgba(181,123,255,.25)}
+.skh{display:flex;align-items:center;gap:12px}.skh h3{flex:1;color:var(--tx)}
+.skh em{font:600 .8rem var(--hd);font-style:normal;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:0 9px}
+.sk .chip{transition:background .2s,color .2s}.sk .chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:7px}
+.sk .chip:hover{background:var(--cy);color:#12062a}
+.ti.card{border-left:3px solid var(--line);transition:border-color .4s,box-shadow .4s}.ti.in.card{border-left-color:var(--cy);box-shadow:0 0 20px rgba(181,123,255,.15)}
+.proj{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}.proj::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cy),var(--gold))}.proj:hover{transform:translateY(-4px);box-shadow:0 8px 26px rgba(181,123,255,.25)}
+.chead{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:.85rem;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px}.dot{width:9px;height:9px;border-radius:50%;background:#5eead4;box-shadow:0 0 8px #5eead4}
+.m.b{border-left:3px solid var(--cy)}
+.links li{display:flex;align-items:center;gap:12px;word-break:break-word}.ic.sm{width:34px;height:34px}.ic.sm svg{width:17px;height:17px}
+footer{border-top:1px solid var(--line)}
+.labp{color:var(--mut);max-width:62ch}
+.lsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 4px}
+.ls{background:rgba(23,13,46,.88);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:12px 14px}.ls b{display:block;font:700 1.6rem var(--hd);color:var(--cy)}.ls span{color:var(--mut);font-size:.85rem}
+.bin{background:rgba(23,13,46,.88);transition:border-color .3s,box-shadow .3s}.bin.fill{border-color:var(--gold)}.bin.al{border-color:#ff6b9d;box-shadow:0 0 20px rgba(255,107,157,.35)}
+.bh{display:flex;justify-content:space-between;align-items:center}
+.tag{font:600 .75rem var(--hd);padding:1px 10px;border-radius:99px;border:1px solid var(--cy);color:var(--cy)}.bin.fill .tag{border-color:var(--gold);color:var(--gold)}.bin.al .tag{border-color:#ff6b9d;color:#ff6b9d;animation:bk 1s steps(2) infinite}
+@keyframes bk{50%{opacity:.45}}
+.bsv{display:block;width:100%;max-width:110px;margin:8px auto}
+.bsv .sn{fill:var(--cy)}.bsv .wv{fill:none;stroke:var(--cy);stroke-width:1.6;opacity:0;animation:wv 1.6s infinite}.bsv .w2{animation-delay:.4s}
+@keyframes wv{50%{opacity:.9}}
+.bsv .shell{fill:rgba(255,255,255,.04);stroke:var(--mut);stroke-width:2}
+.bsv .lvl{fill:var(--cy);opacity:.8;transform-origin:0 96px;transition:transform .5s,fill .3s}.bin.fill .lvl{fill:var(--gold)}.bin.al .lvl{fill:#ff6b9d}
+.rd{text-align:center}.rd big{display:block;font:700 1.8rem var(--hd)}.rd small{color:var(--mut)}
+.bb{display:flex;gap:6px;margin-top:10px}.btn.sm{flex:1;padding:6px 8px;font-size:.82rem}
+.route{border-left-color:var(--cy);background:rgba(181,123,255,.08)}
+.rt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.stop{border:1px solid var(--gold);border-radius:8px;padding:3px 12px;font:600 .95rem var(--hd)}.stop small{color:var(--gold)}.arr{color:var(--cy);font-size:1.2rem}
+.evt{margin-top:16px}.evt ul{list-style:none;padding:0;margin-top:6px;color:var(--mut);font-size:.9rem}.evt li{padding:3px 0;border-bottom:1px dashed var(--line)}
+
+.otw{display:inline-flex;align-items:center;gap:8px;border:1px solid #5eead4;color:#5eead4;border-radius:99px;padding:3px 14px;font:600 .88rem var(--hd);margin-bottom:12px}.otw i{width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 8px #5eead4;animation:bk 1.6s steps(2) infinite}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:40;background:linear-gradient(90deg,var(--cy),var(--gold))}
+.pf,.ltabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pf button,.ltabs button{background:none;border:1px solid var(--line);color:var(--mut);padding:6px 16px;border-radius:99px;font:600 .92rem var(--hd);cursor:pointer}
+.pf button.on,.ltabs button.on{background:var(--cy);border-color:var(--cy);color:#12062a}
+.pb{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}.proj .pb .btn{margin-top:0}
+.proj[hidden]{display:none}
+dialog{background:#170d2e;color:var(--tx);border:1px solid var(--cy);border-radius:12px;padding:24px;width:min(560px,92vw);max-height:88vh;overflow:auto;box-shadow:0 0 40px rgba(181,123,255,.4)}
+dialog::backdrop{background:rgba(8,3,20,.75)}
+dialog h3{font-size:1.4rem;margin:2px 0 10px}dialog p{color:var(--mut);margin-bottom:12px}.dd{color:var(--gold);font-family:var(--hd)}
+.dh{display:block;font:600 .95rem var(--hd);color:var(--gold);margin:14px 0 6px}
+.x{float:right;background:none;border:1px solid var(--line);color:var(--tx);border-radius:6px;padding:4px 12px;cursor:pointer;font:inherit}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gal img{width:100%;border-radius:6px;display:block}.gal figcaption{color:var(--mut);font-size:.8rem}
+.lcd{background:#a6e384;color:#0d2a0d;font:600 1.1rem 'Courier New',monospace;padding:16px 18px;border-radius:6px;border:5px solid #2b2140;margin:16px 0;min-height:64px}
+.fpi{display:inline-flex;width:18px;height:18px;margin-right:8px;vertical-align:-4px}.fpi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.cg{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin-top:16px}
+.cvg{width:100%;height:auto}.cvg .pot{fill:none;stroke:var(--mut);stroke-width:2}.cvg .stem{fill:none;stroke:#5eead4;stroke-width:2.5;stroke-linecap:round}.cvg #soil{fill:var(--cy)}.cvg .drops{fill:var(--cy);opacity:0}.cvg.on .drops{opacity:1}.cvg.on .drops circle{animation:fall 1s linear infinite}.cvg .drops circle:nth-child(2){animation-delay:.3s}.cvg .drops circle:nth-child(3){animation-delay:.6s}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(32px);opacity:.2}}
+.cs{display:grid;gap:14px}.cs label{color:var(--mut);display:grid;gap:4px}.cs b{color:var(--gold)}
+.cp{margin-left:6px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:1px 10px;cursor:pointer;font:inherit;font-size:.8rem}.cp:hover{color:var(--cy);border-color:var(--cy)}
+@media(max-width:560px){.cg{grid-template-columns:1fr}.cvg{max-width:150px;margin:auto}}
+.cov{width:100%;height:170px;object-fit:cover;border-radius:6px;margin-bottom:10px;display:block}
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tg button{background:none;border:1px solid var(--line);padding:0;border-radius:6px;overflow:hidden;cursor:pointer;transition:border-color .2s}.tg button:hover{border-color:var(--cy)}.tg img{display:block;width:110px;height:76px;object-fit:cover}
+.gal img{cursor:zoom-in}
+#lb{width:min(900px,94vw);background:#170d2e;color:var(--tx);border:1px solid var(--cy);border-radius:12px;padding:20px}#lb::backdrop{background:rgba(8,3,20,.8)}#lbi{width:100%;max-height:75vh;object-fit:contain;border-radius:8px;display:block;clear:both}#lbc{margin-top:10px;color:var(--mut)}
+
+#lt0{--ec:var(--cy)}#lt0.st-fill{--ec:var(--gold)}#lt0.st-al{--ec:#ff6b9d}
+.eslw{display:grid;gap:4px;color:var(--mut);margin:6px 0 4px}.eslw b{color:var(--gold)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.ep h4{font:600 1rem var(--hd);color:var(--gold);margin-bottom:10px}
+.esv{display:block;width:100%;max-width:170px;margin:0 auto}
+.esv .unit{fill:#e9e3f5}.esv .tr{fill:#2b2140}.esv .shell{fill:rgba(255,255,255,.04);stroke:var(--mut);stroke-width:2}
+.esv .lvl{fill:var(--ec);opacity:.8;transform-origin:0 124px;transition:transform .5s,fill .3s}
+.esv .wv{fill:none;stroke:var(--cy);stroke-width:1.6;opacity:0;animation:wv 1.6s infinite}.esv .w2{animation-delay:.4s}
+.esv .dl{stroke:var(--gold);stroke-dasharray:3 3;stroke-width:1.5}
+.esv .rec{fill:#ff6b9d;animation:bk 1s steps(2) infinite}
+.dist{text-align:center;margin-top:8px}.dist span{font:700 1.4rem var(--hd);color:var(--ec)}.dist small{color:var(--mut)}
+.fb{display:flex;align-items:center;gap:8px;color:var(--mut)}.fb i{width:10px;height:10px;border-radius:50%;background:var(--ec)}.fb i.tx{animation:txp .6s}
+@keyframes txp{from{box-shadow:0 0 0 0 var(--ec)}to{box-shadow:0 0 0 12px transparent}}
+pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;padding:12px;font:.85rem/1.5 'Courier New',monospace;color:#5eead4;overflow:auto;margin-top:10px}
+.ring{position:relative;width:110px;margin:auto}.ring svg{transform:rotate(-90deg);display:block}.ring .r0{fill:none;stroke:var(--line);stroke-width:9}.ring .r1{fill:none;stroke:var(--ec);stroke-width:9;stroke-linecap:round;stroke-dasharray:226.2;transition:stroke-dashoffset .5s,stroke .3s}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 1.4rem var(--hd)}
+.dst{display:inline-block;margin-top:8px;font:600 .82rem var(--hd);padding:1px 12px;border-radius:99px;border:1px solid var(--ec);color:var(--ec)}
+.abn{margin-top:10px;padding:8px 12px;border-radius:6px;border:1px solid #ff6b9d;color:#ff6b9d;background:rgba(255,107,157,.1);font-size:.9rem}
+.eroute{margin-top:8px;color:var(--mut);font-size:.9rem}
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:16px}
+.vsel{display:flex;gap:8px;flex-wrap:wrap}.vsel button{background:none;border:1px solid var(--line);color:var(--mut);padding:6px 14px;border-radius:99px;font:600 .9rem var(--hd);cursor:pointer}.vsel button.on{background:var(--cy);border-color:var(--cy);color:#12062a}
+.vpad{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0;padding:14px 16px;border:2px solid var(--cy);background:rgba(181,123,255,.12);color:var(--tx);border-radius:12px;font:600 1.05rem var(--hd);cursor:pointer}.vpad:hover{box-shadow:0 0 18px rgba(181,123,255,.5)}
+.vpad .ficon svg,.vpad .ficon::after{animation:none}.vpad .ficon::after{opacity:0}.vpad.pressing .ficon svg{animation:pr .6s}.vpad.pressing .ficon::after{animation:rg .6s ease-out}
+.vsteps{list-style:none;padding:0;display:grid;gap:8px}.vsteps li{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--mut);transition:.3s}.vsteps li.ok{border-color:var(--cy);color:var(--tx);box-shadow:0 0 12px rgba(181,123,255,.35)}.vsteps li.bad{border-color:#ff6b9d;color:#ff6b9d}
+.eep{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.cell{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}.cell b{display:block;font:700 1.3rem 'Courier New',monospace;color:var(--mut)}.cell small{color:var(--mut);font-size:.75rem}.cell.on{border-color:var(--cy)}.cell.on b{color:var(--cy)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;max-width:580px}
+.quick a{display:inline-block;padding:3px 12px;font-size:.82rem;border-radius:99px}
+.hero .quick{order:0}
+.hero{padding-left:20px;padding-right:20px}.otw{justify-self:start}
+.pg{display:grid;gap:6px;margin-bottom:10px}.pg.g1{grid-template-columns:1fr}.pg.g2{grid-template-columns:1fr 1fr}.pg.g3{grid-template-columns:repeat(3,1fr)}
+.pth{padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:none;cursor:zoom-in;transition:border-color .2s}.pth:hover{border-color:var(--cy)}.pth img{display:block;width:100%;height:150px;object-fit:cover}.g3 .pth img{height:96px}
+.candw{display:contents}.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}.lcd{white-space:pre-line}
+.cgrid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.cc{display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s}.cc:hover{transform:translateY(-4px);box-shadow:0 8px 26px rgba(181,123,255,.25)}
+.cc .pth img{height:190px;object-position:top}.cc small{color:var(--gold);font-family:var(--hd)}.cc h3{font-size:1.02rem}.cc p{color:var(--mut);font-size:.9rem;margin:0}
+.vc{margin-top:10px;background:none;border:1px solid var(--cy);color:var(--cy);border-radius:6px;padding:4px 14px;cursor:pointer;font:600 .85rem var(--hd)}.vc:hover{background:var(--cy);color:#12062a}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="prog" aria-hidden="true"></div>
+<nav><div class="wrap">
+<a class="brand" href="#top">Muskan Kumari<i></i></a>
+<button id="mb" aria-expanded="false" aria-controls="menu">Menu</button>
+<ul id="menu">
+<li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a>
+<a href="#certificates">Certificates</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#projects">Projects</a></li><li><a href="#lab">Live Lab</a></li><li><a href="#ask">Ask</a></li><li><a href="#contact">Contact</a></li>
+</ul></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="otw"><i></i>Open to work: entry-level roles</span>
+<h1>Muskan Kumari</h1>
+<div class="role" id="role" aria-live="off"><span id="typed"></span><b aria-hidden="true"></b></div>
+<div class="quick">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#lab">Live Lab</a>
+<a href="#ask">Ask about me</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="obj"><b>Objective</b><p>Detail-oriented Electronics and Communication Engineering (ECE) graduate with hands-on experience in PCB designing, Embedded Systems, and IoT development. Seeking an entry-level Hardware or Embedded Engineer role to apply skills in schematic capture, PCB layout, and microcontroller programming to build reliable, real-world electronic products.</p></div>
+<div class="btns"><a class="btn p" href="#projects">View projects</a><a class="btn" href="resume.pdf" download>Download resume</a></div>
+<div class="frame"><i></i><i></i><i></i><i></i><img src="photo.jpg" alt="Portrait of Muskan Kumari" width="320" height="400"><span>ECE, Patna</span></div>
+</div></header>
+
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<div class="grid">
+<div class="card edu"><small>2023 to 2026</small><h3>B.Tech, Electronics and Communication Engineering</h3><p>Bihar Engineering University, Patna. CGPA 9.10</p></div>
+<div class="card edu"><small>2020 to 2023</small><h3>Diploma in Electronics Engineering</h3><p>State Board of Technical Education, Patna. CGPA 9.05</p></div>
+<div class="card edu"><small>2020</small><h3>Class X</h3><p>Bihar Secondary Examination Board, Patna. 90.8%</p></div>
+</div>
+<div class="stats">
+<div class="stat"><b data-n="6">0</b><span>Internships</span></div>
+<div class="stat"><b data-n="4">0</b><span>Projects</span></div>
+<div class="stat"><b data-n="9.10" data-d="2">0</b><span>B.Tech CGPA</span></div>
+<div class="stat"><b data-n="3">0</b><span>Awards</span></div>
+</div>
+<div class="card"><h3 style="margin-bottom:12px">Achievements</h3>
+<ul class="ach">
+<li>University topper in ECE at Bihar Engineering University. Received a tablet, memento and medal for First Rank from Hon’ble Minister of DSTTE Bihar, Smt. Shila Kumari.</li>
+<li>1st position at the District-Level Science Exhibition, Purnea, awarded by the Hon’ble District Magistrate (DM), Purnea.</li>
+<li>1st rank in academics in all three years of the Diploma programme.</li>
+</ul></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills</h2>
+<div class="grid skills" id="sk"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<div class="tl" id="tl"><div class="fill" id="fill"></div></div>
+</div></section>
+
+<section id="certificates"><div class="wrap">
+<h2>Certificates</h2>
+<p class="labp" style="margin-bottom:18px">Tap a certificate to see it full size.</p>
+<div class="grid cgrid" id="cg"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<div class="pf" id="pf"><button class="on" data-f="All" type="button">All</button><button data-f="IoT" type="button">IoT</button><button data-f="Embedded" type="button">Embedded</button></div>
+<div class="grid" id="pj"></div>
+<dialog id="dlg" aria-label="Project details"><button class="x" id="dx" type="button" aria-label="Close">Close</button><div id="dbody"></div></dialog>
+</div></section>
+
+<section id="lab"><div class="wrap">
+<h2>Live Lab</h2>
+<div class="ltabs" role="tablist"><button class="on" role="tab" aria-selected="true" data-t="0" type="button">EcoBin</button><button role="tab" aria-selected="false" data-t="1" type="button">Voting System</button><button role="tab" aria-selected="false" data-t="2" type="button">Crop Irrigation</button></div>
+<div id="lt0">
+<p class="labp">EcoBin: change how full the bin is. The ultrasonic sensor measures the distance to the waste, the ESP8266 sends the reading to Firebase, the ESP32-CAM gives a visual check, and the dashboard shows the bin status, alerts and collection route. The bin is 100 cm deep in this lab.</p>
+<div class="ctrl"><button class="btn" id="eadd" type="button">Add waste</button><button class="btn" id="emp" type="button">Empty bin</button><button class="btn" id="auto" type="button">Start auto-fill</button><label style="display:flex;align-items:center;gap:10px;color:var(--mut)">Alert at <input type="range" id="th" min="50" max="95" value="80" style="width:130px"><b id="thv" style="color:var(--gold)">80%</b></label></div>
+<label class="eslw">Waste level in the bin <b id="evl">35%</b><input type="range" id="eslider" min="0" max="100" value="35"></label>
+<div class="egrid">
+<div class="card ep"><h4>1. Sensor unit on the bin</h4>
+<svg class="esv" viewBox="0 0 110 130" aria-hidden="true"><defs><clipPath id="ec"><path d="M18 40h74l-7 84H25z"/></clipPath></defs><rect class="unit" x="25" y="2" width="60" height="20" rx="3"/><circle class="tr" cx="43" cy="12" r="5"/><circle class="tr" cx="67" cy="12" r="5"/><path class="wv" d="M45 26q10 5 20 0"/><path class="wv w2" d="M41 31q14 7 28 0"/><rect id="elvl" x="0" y="40" width="110" height="84" clip-path="url(#ec)" class="lvl"/><line id="eln" class="dl" x1="55" x2="55" y1="34" y2="90"/><path class="shell" d="M18 40h74l-7 84H25z"/></svg>
+<div class="dist"><span id="eDist">65 cm</span><br><small>Distance read by the ultrasonic sensor</small></div></div>
+<div class="card ep"><h4>2. ESP8266 to Firebase</h4><div class="fb"><i id="fbd"></i>Reading sent to the cloud</div><pre class="json" id="eJson"></pre></div>
+<div class="card ep"><h4>3. ESP32-CAM view</h4>
+<svg class="esv" viewBox="0 0 160 120" aria-hidden="true"><defs><clipPath id="cc2"><rect x="8" y="8" width="144" height="104"/></clipPath><pattern id="wp" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#2b2140"/><circle cx="3" cy="3" r="2" style="fill:var(--ec)"/><circle cx="9" cy="8" r="2.4" fill="#b4a6d0"/></pattern></defs><rect x="4" y="4" width="152" height="112" rx="6" fill="#0a0614" stroke="#2d1d54" stroke-width="2"/><g clip-path="url(#cc2)"><rect id="cpile" x="8" y="8" width="144" height="104" fill="url(#wp)" style="transform-origin:0 112px;transition:transform .5s"/></g><text x="12" y="22" fill="#fff" font-size="9" font-family="monospace">ESP32-CAM</text><circle class="rec" cx="146" cy="17" r="3"/></svg>
+<div class="dist"><span id="cpct">Fill 35%</span><br><small>A camera frame gives a visual check of the bin</small></div></div>
+<div class="card ep"><h4>4. Dashboard</h4>
+<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="r0" cx="50" cy="50" r="36"/><circle class="r1" id="rv" cx="50" cy="50" r="36"/></svg><b id="rp">35%</b></div>
+<div style="text-align:center"><span class="dst" id="est">Normal</span></div>
+<div class="abn" id="eab" hidden></div>
+<div class="eroute" id="ert"></div>
+<div class="evt"><b>Alerts</b><ul id="elog"><li>No alerts yet.</li></ul></div></div>
+</div>
+<div class="ctrl"><button class="btn" id="rst" type="button">Reset</button></div>
+</div>
+<div id="lt1" hidden>
+<p class="labp">Voting System: choose whose finger is on the R307 scanner, then press it. The Arduino Nano matches the fingerprint and checks EEPROM to see whether that person has already voted. A new voter then presses a candidate button (CAN1, CAN2 or CAN3) and the vote is saved. RESULT shows the counts on the LCD. One person, one vote.</p>
+<div class="vm">
+<div class="vcol"><b class="dh">Whose finger is it?</b>
+<div class="vsel" id="vsel"><button class="on" data-v="1" type="button">Voter 1</button><button data-v="2" type="button">Voter 2</button><button data-v="3" type="button">Voter 3</button><button data-v="x" type="button">Unregistered</button></div>
+<button class="vpad" id="vpad" type="button"></button>
+<ul class="vsteps" id="vsteps"><li>R307 scanner reads the fingerprint</li><li>Arduino Nano matches the fingerprint</li><li>EEPROM check: has this person voted?</li><li>Voter presses a candidate button. Vote saved in EEPROM</li></ul></div>
+<div class="vcol"><div class="lcd" id="lcd" aria-live="polite">Place finger on scanner</div>
+<b class="dh">Push buttons</b>
+<div class="ctrl"><span id="cand" class="candw"><button class="btn" data-c="1" type="button">CAN1</button><button class="btn" data-c="2" type="button">CAN2</button><button class="btn" data-c="3" type="button">CAN3</button></span><button class="btn" id="vres" type="button">RESULT</button></div>
+<b class="dh">EEPROM voting records</b><div class="eep" id="eep"></div>
+<div class="lsum"><div class="ls"><b id="vN">0</b><span>Votes stored</span></div><div class="ls"><b id="vB">0</b><span>Duplicates blocked</span></div></div>
+<button class="btn" id="vrst" type="button">Reset EEPROM</button></div>
+</div></div>
+<div id="lt2" hidden>
+<p class="labp">Crop Irrigation: the ESP8266 reads soil moisture and switches the relay. When moisture drops below the limit, the pump waters the crop.</p>
+<div class="lsum"><div class="ls"><b id="cM">55%</b><span>Soil moisture</span></div><div class="ls"><b id="cR">Relay OFF</b><span>Relay</span></div><div class="ls"><b id="cP">Pump OFF</b><span>Pump</span></div></div>
+<div class="cg"><svg class="cvg" id="cv" viewBox="0 0 120 110" aria-hidden="true"><defs><clipPath id="cc"><path d="M20 50h80v50a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z"/></clipPath></defs><g class="drops"><circle cx="45" cy="8" r="3"/><circle cx="60" cy="4" r="3"/><circle cx="75" cy="8" r="3"/></g><path class="stem" d="M60 50V22M60 38q-14-2-16-14 12 0 16 14M60 30q14-2 16-14-12 0-16 14"/><rect id="soil" x="20" y="50" width="80" height="56" clip-path="url(#cc)"/><path class="pot" d="M20 50h80v50a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z"/></svg>
+<div class="cs"><label>Soil moisture <b id="csv">55%</b><input type="range" id="cs" min="0" max="100" value="55"></label><label>Water when below <b id="ctv">35%</b><input type="range" id="ct" min="10" max="70" value="35"></label><button class="btn" id="cauto" type="button">Start drying and watering cycle</button></div></div>
+</div>
+</div></section>
+
+<section id="ask"><div class="wrap">
+<h2>Ask about me</h2>
+<div class="card chat">
+<div class="chead"><span class="dot"></span>Resume assistant. Answers only from Muskan’s resume.</div>
+<div class="log" id="log" aria-live="polite"><div class="m b">Hi! Ask me about Muskan’s education, skills, projects, internships or contact details.</div></div>
+<form id="qf"><input id="q" placeholder="Type a question" aria-label="Your question"><button class="btn p" type="submit">Ask</button></form>
+<div class="sug" id="sug"></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<div class="ct">
+<ul class="links card">
+<li>Email: <a href="mailto:mk4335601@gmail.com">mk4335601@gmail.com</a> <button class="cp" id="cpy" type="button">Copy</button></li>
+<li>Phone: <a href="tel:+918102836262">+91 8102836262</a></li>
+<li>WhatsApp: <a href="https://wa.me/918102836262?text=Hi%20Muskan%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Send a message</a></li>
+<li>LinkedIn: <a href="https://linkedin.com/in/muskan-kumari-43a53828b" target="_blank" rel="noopener">muskan-kumari-43a53828b</a></li>
+<li>GitHub: <a href="https://github.com/Muskanece" target="_blank" rel="noopener">github.com/Muskanece</a></li>
+<li>Location: Patna, Bihar</li>
+</ul>
+<!-- Formspree form connected -->
+<form class="cf card" id="cf" action="https://formspree.io/f/xaejljle" method="POST">
+<input name="name" placeholder="Your name" aria-label="Your name" required>
+<input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
+<textarea name="message" rows="4" placeholder="Your message" aria-label="Your message" required></textarea>
+<button class="btn p" type="submit">Send message</button>
+<div id="st" role="status"></div>
+</form>
+</div></div></section>
+
+<dialog id="lb" aria-label="Photo"><button class="x" id="lbx" type="button">Close</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<footer>
+<svg viewBox="0 0 700 70" fill="none" stroke="#b57bff" stroke-width="2" aria-hidden="true"><path d="M0 35h120l20-20h90l20 20h110l20 20h90l20-20h110" opacity=".6"/><path d="M0 55h200l15-15M480 55h220" stroke="#2d1d54"/><circle cx="140" cy="15" r="5" fill="#f0c25a" stroke="none"/><circle cx="350" cy="35" r="5" fill="#f0c25a" stroke="none"/><circle cx="560" cy="55" r="5" fill="#f0c25a" stroke="none"/><rect x="320" y="22" width="60" height="26" rx="3" fill="#170d2e"/></svg>
+© 2026 Muskan Kumari. Electronics and Communication Engineer, Patna.
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* data */
+const PCB=[["images/pcb-1.jpg","PCB layout with transformer and battery connectors"],["images/pcb-2.jpg","PCB layout with resistors, a diode and connectors"],["images/pcb-3.jpg","PCB layout of a resistor network with connectors"]];
+const CERTS=[
+{t:"Training Certificate, Patna Smart City Limited",o:"Patna Smart City Limited",d:"01.12.2025 to 31.12.2025",x:"Internship and training at the Integrated Command & Control Center (ICCC), the Integrated Solid Waste Management System (ISWM) and Automation of Pump by IIT Delhi.",img:"images/cert-pscl.jpg",ex:"Intern, Patna Smart City Limited"},
+{t:"Offline Vocational Training on EV Technology",o:"InternBee (Dooraway Technologies Pvt. Ltd.), with Blue Cold Refrigration Pvt. Ltd.",d:"01 June 2025 to 28 June 2025 (4 weeks)",x:"EV project covering components, battery systems and the future scope of EV technology. Scored 97% in the final assessment and was recognised as one of the top performers.",img:"images/cert-internbee.jpg",ex:"Electric Vehicle Training Intern, Internbee"},
+{t:"Salesforce Developer Virtual Internship",o:"SmartInternz, in partnership with Salesforce and AICTE",d:"Dec 2023 to Jan 2024 (8 weeks)",x:"Completed Salesforce Trailhead modules and the Apex Specialist, Process Automation Specialist and Developer Super Set super badges.",img:"images/cert-salesforce.jpg",ex:"Salesforce Developer Virtual Intern, SmartInternz"},
+{t:"Industrial Training and Internship on PCB and Circuit Designing",o:"NIELIT Patna",d:"19.12.2022 to 18.01.2023 (4 weeks)",x:"Basic electronics, PCB design process, and application oriented design and fabrication process.",img:"images/cert-niel-pcb.jpg",ex:"PCB Designing Intern, NIELIT Patna"},
+{t:"Industrial Training and Internship on Embedded Systems & IoT",o:"NIELIT Patna Centre",d:"14.03.2022 to 15.04.2022 (4 weeks)",x:"Embedded systems and IoT, microcontrollers, sensors, Arduino programming, interfacing of sensors and peripherals, IoT connectivity solutions and Bluetooth.",img:"images/cert-niel-iot.jpg",ex:"Embedded Systems & IoT Intern, NIELIT Patna"}];
+const CE={};CERTS.forEach(c=>CE[c.ex]=c);
+const SK=[["Embedded & IoT",["Arduino","NodeMCU (ESP8266)","ESP32-CAM","Ultrasonic sensor","MQ135 sensor","Sensor interfacing"]],["PCB Design",["OrCAD schematic design","Component placement","Routing","DRC","Gerber generation"]],["Cloud & Web",["Firebase Realtime Database","Firestore","Firebase Storage","Firebase Hosting","Real-time dashboards","Blynk"]],["Programming & Tools",["C","OOPS concepts","VS Code","Role-based web applications"]],["Core Exposure",["Smart city monitoring systems","GIS","Environmental sensors"]],["Soft Skills",["Communication","Leadership","Teamwork","Quick learning"]]];
+const EX=[["IoT Intern, Uniconverge Technologies","Jan 2026 (4 weeks)","Developed Arduino and ESP32 based IoT prototypes with sensor interfacing. Worked on cloud data visualisation and remote monitoring of sensor data."],["Intern, Patna Smart City Limited","Dec 2025 (4 weeks)","Observed ICCC operations, CCTV surveillance and centralised monitoring of smart-city infrastructure. Gained exposure to GIS monitoring, environmental sensors, smart parking, public infrastructure and the ISWM system."],["Electric Vehicle Training Intern, Internbee","Jun 2025 (4 weeks)","Studied electric vehicle technologies, battery systems and the role of IoT in EV applications."],["Salesforce Developer Virtual Intern, SmartInternz","Dec 2023 to Jan 2024","Covered Salesforce fundamentals, Flows, security, Apex, testing, Lightning Web Components and APIs."],["PCB Designing Intern, NIELIT Patna","Dec 2022 (4 weeks)","Learned schematic design and PCB layout in OrCAD, including component placement and routing. Practised Design Rule Checks (DRC) and Gerber file generation.",PCB],["Embedded Systems & IoT Intern, NIELIT Patna","Mar 2022 (4 weeks)","Worked with microcontrollers and sensors to build real-time monitoring prototypes. Practised sensor interfacing and basic hardware and software integration for IoT applications."]];
+const PJ=[["EcoBin: Smart Waste Ecosystem","May 2026","ESP8266, ESP32-CAM, ultrasonic sensors, Firebase, web dashboard","Monitors bin fill levels and gives visual monitoring. Sensor data goes to Firebase and a dashboard shows bin status, alerts and location information. AI-integrated route planning supports efficient waste collection.",[["Ultrasonic + ESP32-CAM","Sensing","sensor"],["ESP8266","Microcontroller","chip"],["Firebase","Cloud","cloud"],["Dashboard + route plan","Output","dash"]],"https://ecobin-12da9.web.app"],
+["Fingerprint-Based Electronic Voting System","Oct 2025","Arduino Nano, R307 fingerprint scanner, LCD, EEPROM","Authenticates each voter by fingerprint and enforces one person, one vote. Voting records are stored in EEPROM to prevent duplicate voting.",[["Voter presses finger","Touch the scanner","fp"],["R307 scanner","Fingerprint reading","sensor"],["Arduino Nano","Authentication","chip"],["EEPROM","Vote record, blocks duplicates","mem"],["LCD","Display","lcd"]]],
+["IoT-Based Weather Reporting System","Mar 2023","ESP8266, DHT11, BMP180, MQ135, Blynk","A real-time weather and air-quality monitor. The ESP8266 uploads DHT11, BMP180 and MQ135 readings to Blynk Cloud for dashboard visualisation.",[["DHT11 / BMP180 / MQ135","Sensing","sensor"],["ESP8266","Microcontroller","chip"],["Blynk Cloud","Cloud","cloud"],["Dashboard","Output","dash"]]],
+["Smart Crop Monitoring System","Aug 2023","ESP8266, soil moisture sensor, relay, pump","Automated irrigation based on a soil-moisture threshold. The ESP8266 drives a relay-operated pump to water crops only when needed.",[["Soil moisture sensor","Sensing","sensor"],["ESP8266","Threshold check","chip"],["Relay","Switching","relay"],["Pump","Watering","drop"]]]];
+/* render */
+const TG=["IoT","Embedded","IoT","IoT"];
+/* Add project photos here after uploading them next to index.html, e.g. IMGS["EcoBin: Smart Waste Ecosystem"]=[["ecobin-hardware.jpg","EcoBin hardware"]] */
+const IMGS={"Fingerprint-Based Electronic Voting System":[["images/voting.jpg","Fingerprint voting system prototype with Arduino Nano, R307 fingerprint reader, LCD, buzzer and push buttons"]],"IoT-Based Weather Reporting System":[["images/weather.jpg","IoT weather monitor prototype with NodeMCU (ESP8266), DHT11, BMP180, MQ-135 and an LCD"]],"Smart Crop Monitoring System":[["images/crop.jpg","Smart Crop Monitoring model with ESP8266 (NodeMCU), relay module, water pump, soil moisture sensor and LCD display"]],"EcoBin: Smart Waste Ecosystem":[["images/ecobin-bin.jpg","EcoBin prototype with the sensor unit mounted above the bin"],["images/ecobin-sensor.jpg","Sensor unit with ultrasonic sensors and a gas sensor"],["images/ecobin-prototype.jpg","Prototype wiring with NodeMCU (ESP-12E) and HC-SR04 ultrasonic sensors"]]};
+const ICN={fp:'<svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v2"/><path d="M12 6a5 5 0 0 0-5 5v3a6 6 0 0 1-1 3"/><path d="M12 9a2 2 0 0 0-2 2v3a9 9 0 0 1-1.5 4.5"/><path d="M12 12v3a12 12 0 0 1-1 4"/><path d="M15 11a3 3 0 0 0-1-2"/><path d="M17 12v2a10 10 0 0 1-1.5 5"/><path d="M20 11a8 8 0 0 0-3-6.2"/></svg>',sensor:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"/></svg>',chip:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',cloud:'<svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.2 4.2 0 0 1 17.5 18z"/></svg>',dash:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg>',mem:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>',lcd:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10h4M7 14h8"/></svg>',relay:'<svg viewBox="0 0 24 24"><path d="M3 12h6l6-5M15 12h6"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/></svg>',drop:'<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>'};
+Object.assign(ICN,{pcb:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.2"/><circle cx="16" cy="15" r="1.2"/><path d="M9.2 9H14l2 2v2.8"/></svg>',code:'<svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6"/></svg>',grad:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>',brief:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>',folder:'<svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',flask:'<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4A1.5 1.5 0 0 0 19.5 19L14 9V3M7.5 15h9"/></svg>',chat:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 21 12z"/></svg>',mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',in:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.500v.01M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>'});
+ICN.cert='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5"/></svg>';
+$('#cg').innerHTML=CERTS.map(c=>`<article class="card cc"><button type="button" class="pth" data-src="${c.img}" data-cap="${c.t}, ${c.o}"><img src="${c.img}" alt="Certificate: ${c.t}" loading="lazy"></button><small>${c.d}</small><h3>${c.t}</h3><p>${c.o}</p><p>${c.x}</p></article>`).join('');
+const SI={"Embedded & IoT":"chip","PCB Design":"pcb","Cloud & Web":"cloud","Programming & Tools":"code","Core Exposure":"dash","Soft Skills":"users"};
+$('#sk').innerHTML=SK.map(([t,c])=>`<div class="card sk"><div class="skh"><span class="ic" aria-hidden="true">${ICN[SI[t]]}</span><h3>${t}</h3></div><div class="chips">${c.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');
+const HI={about:'grad',skills:'chip',experience:'brief',certificates:'cert',projects:'folder',lab:'flask',ask:'chat',contact:'mail'};
+document.querySelectorAll('section h2').forEach(h=>h.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true">${ICN[HI[h.closest('section').id]]}</span>`));
+ICN.gh='<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-12 5"/></svg>';
+document.querySelectorAll('.links li').forEach((li,i)=>li.insertAdjacentHTML('afterbegin',`<span class="ic sm" aria-hidden="true">${ICN[['mail','phone','chat','in','gh','pin'][i]]}</span>`));
+$('#tl').insertAdjacentHTML('beforeend',EX.map(([t,d,p,g])=>`<div class="ti card"><small>${d}</small><h3>${t}</h3><p>${p}</p>${g?`<div class="tg">${g.map(x=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}" loading="lazy"></button>`).join('')}</div>`:''}${CE[t]?`<button type="button" class="vc" data-src="${CE[t].img}" data-cap="${CE[t].t}, ${CE[t].o}">View certificate</button>`:''}</div>`).join(''));
+$('#pj').innerHTML=PJ.map(([t,d,s,p,f,l],k)=>`<article class="card proj" data-tag="${TG[k]}">${IMGS[t]?`<div class="pg g${IMGS[t].length}">${IMGS[t].map(x=>`<button type="button" class="pth" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}" loading="lazy"></button>`).join('')}</div>`:''}<small>${d}</small><h3>${t}</h3><p>${p}</p><div class="flow" style="--n:${f.length}" role="img" aria-label="Work flow: ${f.map(n=>n[0]).join(' to ')}"><b class="fh">Work flow</b>${f.map((n,i)=>`<div class="node" style="--i:${i}"><span class="ic${n[2]=='fp'?' ficon':''}" aria-hidden="true">${ICN[n[2]]}</span><div><b>${n[0]}</b><small>Step ${i+1}: ${n[1]}</small></div></div>`).join('<span class="wire"></span>')}</div><div class="chips" style="margin:0 0 12px">${s.split(', ').map(x=>`<span class="chip">${x}</span>`).join('')}</div><div class="pb"><button class="btn" data-k="${k}" type="button">View details</button>${l?`<a class="btn" href="${l}" target="_blank" rel="noopener">Live project</a>`:''}</div></article>`).join('');
+/* nav */
+$('#mb').onclick=e=>{const o=$('#menu').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
+$('#menu').onclick=()=>{$('#menu').classList.remove('open');$('#mb').setAttribute('aria-expanded',false)};
+const links=[...document.querySelectorAll('#menu a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>so.observe(s));
+/* typing */
+const roles=["Embedded Systems & IoT Engineer","PCB Designer","IoT Developer"];
+if(rm){$('#typed').textContent=roles.join(', ')}else{let i=0,j=0,del=false;(function t(){const w=roles[i];$('#typed').textContent=w.slice(0,j);if(!del&&j==w.length){del=true;return setTimeout(t,1400)}if(del&&j==0){del=false;i=(i+1)%roles.length}j+=del?-1:1;setTimeout(t,del?40:80)})()}
+/* counters */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.n,d=+(el.dataset.d||0);if(rm){el.textContent=n.toFixed(d);return}let s=null;(function f(ts){s=s||ts;const p=Math.min((ts-s)/1200,1);el.textContent=(n*p).toFixed(d);if(p<1)requestAnimationFrame(f)})(performance.now())}));
+document.querySelectorAll('[data-n]').forEach(e=>co.observe(e));
+/* timeline */
+const items=[...document.querySelectorAll('.ti')];
+function tlUpd(){const tl=$('#tl'),r=tl.getBoundingClientRect(),y=innerHeight*.6;$('#fill').style.height=Math.max(0,Math.min(r.height,y-r.top))+'px';items.forEach(i=>i.classList.toggle('in',i.getBoundingClientRect().top<y))}
+addEventListener('scroll',tlUpd,{passive:true});addEventListener('resize',tlUpd);tlUpd();
+/* live lab: EcoBin */
+let lv=35,elog=[],prevSt,ecoAuto=null;
+function ev(t){elog.unshift(t);elog=elog.slice(0,4);$('#elog').innerHTML=elog.map(x=>`<li>${x}</li>`).join('')}
+function eco(){const th=+$('#th').value,v=Math.round(lv),dist=100-v,st=v>=th?'al':v>=50?'fill':'',lab=st=='al'?'Full, needs pickup':st=='fill'?'Filling':'Normal';$('#thv').textContent=th+'%';$('#lt0').className=st?'st-'+st:'';$('#elvl').style.transform=`scaleY(${v/100})`;$('#eln').setAttribute('y2',Math.max(34,124-84*v/100));$('#eslider').value=v;$('#evl').textContent=v+'%';$('#eDist').textContent=dist+' cm';$('#eJson').textContent=`{\n  "bin": "EcoBin-1",\n  "distance_cm": ${dist},\n  "fill_percent": ${v},\n  "status": "${lab}"\n}`;const f=$('#fbd');f.classList.remove('tx');void f.offsetWidth;f.classList.add('tx');$('#cpile').style.transform=`scaleY(${v/100})`;$('#cpct').textContent='Fill '+v+'%';$('#rv').style.strokeDashoffset=226.2*(1-v/100);$('#rp').textContent=v+'%';$('#est').textContent=lab;$('#eab').hidden=st!='al';$('#eab').textContent=`Alert: EcoBin-1 is ${v}% full.`;$('#ert').textContent=st=='al'?'Route planner: EcoBin-1 added to the collection route.':'Route planner: no pickup needed.';if(prevSt!==undefined){if(prevSt!='al'&&st=='al')ev(`EcoBin-1 reached ${v}%. Alert raised.`);if(prevSt=='al'&&st!='al')ev('EcoBin-1 is below the alert level now.')}prevSt=st}
+$('#eslider').oninput=e=>{lv=+e.target.value;eco()};$('#th').oninput=eco;
+$('#eadd').onclick=()=>{lv=Math.min(100,lv+10);eco()};
+$('#emp').onclick=()=>{lv=0;ev('EcoBin-1 emptied.');eco()};
+$('#rst').onclick=()=>{lv=35;elog=[];$('#elog').innerHTML='<li>No alerts yet.</li>';prevSt=undefined;eco()};
+$('#auto').onclick=e=>{if(ecoAuto){clearInterval(ecoAuto);ecoAuto=null;e.target.textContent='Start auto-fill';return}e.target.textContent='Stop auto-fill';ecoAuto=setInterval(()=>{lv=Math.min(100,lv+2+Math.random()*4);eco()},900)};
+eco();
+/* ask widget */
+const KB=[[["education","study","degree","college","university","cgpa","btech","b.tech","diploma","school","marks"],"Muskan is doing B.Tech in Electronics and Communication Engineering at Bihar Engineering University, Patna (2023 to 2026) with a CGPA of 9.10. She completed a Diploma in Electronics Engineering at the State Board of Technical Education, Patna (2020 to 2023) with 9.05, and Class X with 90.8%."],
+[["skill","tools","technology","tech","know","programming","language"],"Embedded and IoT: Arduino, NodeMCU (ESP8266), ESP32-CAM, ultrasonic and MQ135 sensors. PCB design in OrCAD. Firebase and Blynk for cloud dashboards. Programming in C with OOPS concepts, using VS Code."],
+[["pcb","orcad","gerber","schematic","layout"],"Muskan learned PCB design at NIELIT Patna (Dec 2022): schematic design and layout in OrCAD, component placement, routing, Design Rule Checks and Gerber file generation."],
+[["ecobin","waste","bin","garbage"],"EcoBin (May 2026) is an IoT smart-waste system using ESP8266, ultrasonic sensors and ESP32-CAM. It sends fill levels to Firebase, shows alerts and locations on a dashboard, and uses AI-integrated route planning. Live at ecobin-12da9.web.app."],
+[["voting","fingerprint","vote","r307","eeprom"],"The Fingerprint-Based Electronic Voting System (Oct 2025) uses an Arduino Nano, R307 scanner, LCD and EEPROM to enforce one person, one vote."],
+[["weather","air","quality","dht11","bmp180","blynk"],"The IoT-Based Weather Reporting System (Mar 2023) uploads DHT11, BMP180 and MQ135 readings from an ESP8266 to Blynk Cloud for live dashboards."],
+[["crop","irrigation","soil","pump","farm"],"The Smart Crop Monitoring System (Aug 2023) uses an ESP8266 and a soil moisture sensor to switch a relay-operated pump only when crops need water."],
+[["project","projects","built","build","made"],"Muskan has built four projects: EcoBin (smart waste), a Fingerprint-Based Electronic Voting System, an IoT Weather Reporting System and a Smart Crop Monitoring System. Ask about any of them by name."],
+[["intern","internship","experience","work","training","job"],"Muskan has completed six internships and trainings: Uniconverge Technologies (IoT), Patna Smart City Limited, Internbee (EV), Salesforce (virtual), and two at NIELIT Patna (embedded systems and PCB design)."],
+[["award","achievement","topper","rank","prize","medal","won"],"She is the ECE university topper at Bihar Engineering University, won 1st position at the District-Level Science Exhibition in Purnea, and ranked 1st in all three years of her Diploma."],
+[["contact","email","phone","call","reach","hire","linkedin","mail"],"Email: mk4335601@gmail.com. Phone: +91 8102836262. LinkedIn: linkedin.com/in/muskan-kumari-43a53828b. You can also use the contact form below."],
+[["role","looking","seeking","target","position","opportunity"],"Muskan is seeking an entry-level Hardware or Embedded Engineer role, applying schematic capture, PCB layout and microcontroller programming."],
+[["where","location","city","live","patna","bihar"],"Muskan is based in Patna, Bihar."],
+[["salesforce","apex","lightning","crm"],"Muskan completed a Salesforce Developer Virtual Internship (Dec 2023 to Jan 2024) covering Salesforce fundamentals, Flows, security, Apex, testing, Lightning Web Components and APIs."],
+[["ev","electric","vehicle","battery","internbee"],"At Internbee (Jun 2025) Muskan studied electric vehicle technologies, battery systems and the role of IoT in EV applications."],
+[["smart city","icc","gis","cctv","parking"],"At Patna Smart City Limited (Dec 2025) she observed ICCC operations, CCTV surveillance and centralised monitoring, and saw GIS monitoring, environmental sensors, smart parking and the ISWM system."],
+[["available","open to work","join","fresher","entry"],"Muskan is seeking an entry-level Hardware or Embedded Engineer role. Use the contact section to reach her."],
+[["certificate","certificates","proof"],"Muskan has certificates for the Salesforce Developer Virtual Internship (SmartInternz), NIELIT Patna trainings in PCB designing and in Embedded Systems & IoT, and the Patna Smart City Limited training. See the Certificates section."],
+[["resume","cv"],"Use the Download resume button at the top of the page to get her resume as a PDF."],
+[["github","repository","repo"],"Muskan’s GitHub profile is github.com/Muskanece. You can also see her work in the projects section."],
+[["hello","hi","hey"],"Hello! Ask me about Muskan’s education, skills, projects or internships."]];
+function reply(q){q=q.toLowerCase();let best=0,ans="I can only answer from Muskan’s resume. Try asking about her education, skills, projects, internships, awards or contact details.";KB.forEach(([k,a])=>{const s=k.filter(w=>q.includes(w)).length;if(s>best){best=s;ans=a}});return ans}
+function say(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('#log').append(d);$('#log').scrollTop=1e5}
+function ask(t){if(!t.trim())return;say(t,'u');setTimeout(()=>say(reply(t),'b'),250)}
+$('#qf').onsubmit=e=>{e.preventDefault();ask($('#q').value);$('#q').value=''};
+$('#sug').innerHTML=["Education","Skills","Projects","Internships","Contact"].map(x=>`<button type="button">${x}</button>`).join('');
+$('#sug').onclick=e=>{if(e.target.tagName=='BUTTON')ask(e.target.textContent.toLowerCase())};
+/* contact form */
+$('#cf').onsubmit=async e=>{e.preventDefault();const f=e.target,st=$('#st');if(f.action.includes('YOUR_FORM_ID')){st.textContent='The form is not connected yet. Add your Formspree form ID in index.html.';return}st.textContent='Sending...';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(r.ok){st.textContent='Message sent. Thank you!';f.reset()}else st.textContent='Could not send. Please email me directly.'}catch{st.textContent='Network error. Please email me directly.'}};
+
+/* project filters + details */
+$('#pf').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#pf button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('#pj .proj').forEach(c=>c.hidden=b.dataset.f!='All'&&c.dataset.tag!=b.dataset.f)};
+$('#pj').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=+b.dataset.k,[t,d,st,p,f,l]=PJ[k],card=b.closest('.proj'),g=IMGS[t]||[];$('#dbody').innerHTML=`<small class="dd">${d}</small><h3>${t}</h3><p>${p}</p><b class="dh">Components</b><div class="chips">${st.split(', ').map(x=>`<span class="chip">${x}</span>`).join('')}</div>${g.length?`<b class="dh">Photos</b><div class="gal">${g.map(x=>`<figure><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div>`:''}<b class="dh">Work flow</b>`;$('#dbody').append(card.querySelector('.flow').cloneNode(true));if(l)$('#dbody').insertAdjacentHTML('beforeend',`<p><a class="btn" href="${l}" target="_blank" rel="noopener">Live project</a></p>`);$('#dlg').showModal()});
+$('#pj').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)lbox(b.dataset.src,b.dataset.cap)});
+$('#dx').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target==$('#dlg'))$('#dlg').close()});
+/* photo lightbox */
+function lbox(src,cap){$('#lbi').src=src;$('#lbi').alt=cap;$('#lbc').textContent=cap;$('#lb').showModal()}
+$('#cg').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)lbox(b.dataset.src,b.dataset.cap)});
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)lbox(b.dataset.src,b.dataset.cap)});
+$('#dbody').addEventListener('click',e=>{const i=e.target.closest('.gal img');if(i)lbox(i.src,i.alt)});
+$('#lbx').onclick=()=>$('#lb').close();$('#lb').addEventListener('click',e=>{if(e.target==$('#lb'))$('#lb').close()});
+/* lab tabs */
+document.querySelectorAll('.ltabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ltabs button').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-selected',x==b)});[0,1,2].forEach(i=>$('#lt'+i).hidden=i!=+b.dataset.t)});
+/* voting demo */
+let vsel='1',vmem={1:0,2:0,3:0},cnt=[0,0,0],pend=null,vn=0,vb=0,busy=false;const lcd=m=>$('#lcd').textContent=m,VS=[...document.querySelectorAll('#vsteps li')],CB=[...document.querySelectorAll('#cand button')],cset=on=>CB.forEach(b=>b.disabled=!on);
+$('#vpad').innerHTML=`<span class="ic ficon" aria-hidden="true">${ICN.fp}</span>Press finger on scanner`;
+function eep(){$('#eep').innerHTML=[1,2,3].map(i=>`<div class="cell${vmem[i]?' on':''}"><small>Slot ${i}</small><b>${vmem[i]?'01':'00'}</b><small>${vmem[i]?'Voted':'Not voted'}</small></div>`).join('');$('#vN').textContent=vn;$('#vB').textContent=vb}
+$('#vsel').onclick=e=>{const b=e.target.closest('button');if(!b||busy||pend)return;vsel=b.dataset.v;document.querySelectorAll('#vsel button').forEach(x=>x.classList.toggle('on',x==b))};
+$('#vpad').onclick=async()=>{if(busy)return;if(pend){lcd('Choose a candidate first.');return}busy=true;const pad=$('#vpad'),w=ms=>new Promise(r=>setTimeout(r,rm?0:ms));pad.classList.add('pressing');VS.forEach(x=>x.className='');lcd('Reading fingerprint...');await w(600);pad.classList.remove('pressing');VS[0].className='ok';await w(500);if(vsel=='x'){VS[1].className='bad';lcd('Fingerprint not recognised.\nAccess denied.')}else{VS[1].className='ok';await w(500);if(vmem[vsel]){VS[2].className='bad';vb++;lcd(`Voter ${vsel}: already voted.\nDuplicate blocked.`)}else{VS[2].className='ok';pend=vsel;cset(true);lcd(`Voter ${vsel} verified.\nPress a candidate button.`)}}eep();busy=false};
+$('#cand').onclick=e=>{const b=e.target.closest('button');if(!b||!pend||b.disabled)return;const c=+b.dataset.c;vmem[pend]=1;cnt[c-1]++;vn++;lcd(`Voter ${pend}: vote saved\nfor CAN${c}. Thank you.`);VS[3].className='ok';pend=null;cset(false);eep()};
+$('#vres').onclick=()=>lcd(`CAN1:${cnt[0]}  CAN2:${cnt[1]}\nCAN3:${cnt[2]}  Total:${vn}`);
+$('#vrst').onclick=()=>{if(busy)return;vmem={1:0,2:0,3:0};cnt=[0,0,0];pend=null;vn=vb=0;cset(false);VS.forEach(x=>x.className='');lcd('Place finger on scanner');eep()};
+cset(false);eep();
+/* crop demo */
+let cm=55,cT=null;
+function crop(){const th=+$('#ct').value,on=cm<th;$('#cM').textContent=Math.round(cm)+'%';$('#csv').textContent=Math.round(cm)+'%';$('#ctv').textContent=th+'%';$('#cs').value=cm;$('#cR').textContent='Relay '+(on?'ON':'OFF');$('#cP').textContent='Pump '+(on?'ON':'OFF');$('#cv').classList.toggle('on',on);$('#soil').style.opacity=(.12+cm*.007).toFixed(2)}
+$('#cs').oninput=e=>{cm=+e.target.value;crop()};$('#ct').oninput=crop;
+$('#cauto').onclick=e=>{if(cT){clearInterval(cT);cT=null;e.target.textContent='Start drying and watering cycle';return}e.target.textContent='Stop cycle';cT=setInterval(()=>{cm=Math.max(0,Math.min(100,cm+(cm<+$('#ct').value?4:-2)));crop()},500)};
+crop();
+/* progress bar, copy email */
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+$('#cpy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('mk4335601@gmail.com');b.textContent='Copied'}catch{const t=document.createElement('textarea');t.value='mk4335601@gmail.com';document.body.append(t);t.select();try{document.execCommand('copy');b.textContent='Copied'}catch{b.textContent='Copy failed'}t.remove()}setTimeout(()=>b.textContent='Copy',1800)};
+/* circuit background */
+const cv=$('#bg'),cx=cv.getContext('2d');let P=[];
+function build(){const W=cv.width=innerWidth,H=cv.height=innerHeight,g=48,D=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];P=[];for(let i=0,n=Math.round(W*H/36000);i<n;i++){let x=Math.round(Math.random()*W/g)*g,y=Math.round(Math.random()*H/g)*g,d=Math.floor(Math.random()*8);const pts=[[x,y]],sl=[];let len=0;for(let s=0,m=4+Math.floor(Math.random()*4);s<m;s++){d=(d+(Math.random()<.5?1:7))%8;const l=(1+Math.floor(Math.random()*3))*g,nx=x+D[d][0]*l,ny=y+D[d][1]*l,a=Math.hypot(nx-x,ny-y);x=nx;y=ny;pts.push([x,y]);sl.push(a);len+=a}P.push({pts,sl,len,t:Math.random()*len,v:.5+Math.random()*.7})}}
+function pos(p){let t=p.t;for(let k=0;k<p.sl.length;k++){if(t<=p.sl[k]){const a=p.pts[k],b=p.pts[k+1],r=t/p.sl[k];return[a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r]}t-=p.sl[k]}return p.pts[0]}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);cx.lineWidth=1.5;P.forEach(p=>{cx.strokeStyle='rgba(181,123,255,.1)';cx.beginPath();p.pts.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.stroke();cx.fillStyle='rgba(181,123,255,.18)';[p.pts[0],p.pts[p.pts.length-1]].forEach(q=>{cx.beginPath();cx.arc(q[0],q[1],3.5,0,7);cx.fill()});if(!rm){p.t=(p.t+p.v)%p.len;const q=pos(p);cx.fillStyle='#b57bff';cx.shadowColor='#b57bff';cx.shadowBlur=10;cx.beginPath();cx.arc(q[0],q[1],2.2,0,7);cx.fill();cx.shadowBlur=0}});if(!rm)requestAnimationFrame(draw)}
+build();draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(rm)draw()},200)});
+</script>
+</body>
+</html>
