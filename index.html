@@ -267,6 +267,37 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 .vcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vcs .vc{margin-top:0}
 .xgrid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.xc{display:flex;flex-direction:column;gap:6px}.xc small{color:var(--gold);font-family:var(--hd)}.xc h3{font-size:1.1rem}.xc p{color:var(--mut);font-size:.93rem;margin:0}
 .lpv{margin-top:14px}.lpv iframe{width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}.lpv p{font-size:.85rem;color:var(--mut);margin:8px 0 0}
+
+.ac.first{grid-column:auto;padding:26px 22px;box-shadow:none}.ac.first h3{font-size:1.15rem}
+.agrid{grid-template-columns:repeat(3,1fr)}
+.ac{flex-direction:column;align-items:flex-start;gap:14px}.ac>div{display:flex;flex-direction:column;flex:1;width:100%}.ac .vcs{margin-top:auto;padding-top:12px}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}}
+#pj .proj{display:flex;flex-direction:column}
+#pj .proj>.flow{grid-column:auto;grid-row:auto}
+#pj .proj>*{grid-column:auto}
+.pg.g1{grid-template-columns:minmax(0,540px)}.pg.g1 .pth img{height:290px}.g3 .pth img{height:170px}.pg{margin:6px 0 14px}
+@media(max-width:860px){.pg.g1 .pth img{height:210px}.g3 .pth img{height:100px}}
+.flow{align-items:stretch;padding:14px 12px 10px}
+.fr{display:flex;align-items:center;overflow-x:auto;padding:4px 2px 12px;scrollbar-color:var(--cy) var(--line)}
+.fr .node{flex-direction:column;text-align:center;min-width:140px;max-width:none;width:auto;padding:14px 10px;gap:8px;flex:0 0 auto}
+.fr .wire{width:38px;height:3px;flex:none;margin:0 2px;background:repeating-linear-gradient(to right,var(--cy) 0 6px,transparent 6px 12px);background-size:12px 100%;animation:dshx .7s linear infinite}
+.fr .wire::after{left:auto;right:-6px;top:-5px;bottom:auto;width:0;height:0;background:none;box-shadow:none;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;border-left:10px solid var(--cy);border-right:0;border-radius:0;animation:none}
+@keyframes dshx{to{background-position:12px 0}}
+@media(max-width:640px){.flow::after{content:"Swipe sideways to see all steps";color:var(--mut);font-size:.75rem;margin-top:2px}}
+#pj .proj>.flow{align-self:stretch;margin-top:6px}
+.fr>:first-child{margin-left:auto}.fr>:last-child{margin-right:auto}
+.fr{flex-direction:column;align-items:center;overflow:visible;padding:4px 0 6px}
+.fr>:first-child,.fr>:last-child{margin-left:0;margin-right:0}
+.fr .node{flex-direction:row;text-align:left;min-width:0;width:100%;max-width:300px;padding:10px 12px;gap:12px}
+.fr .wire{width:3px;height:34px;margin:0 0 8px;background:repeating-linear-gradient(to bottom,var(--cy) 0 6px,transparent 6px 12px);background-size:100% 12px;animation:dsh .7s linear infinite}
+.fr .wire::after{left:-5px;right:auto;top:auto;bottom:-9px;border-left:6.5px solid transparent;border-right:6.5px solid transparent;border-top:10px solid var(--cy);border-bottom:0}
+@media(max-width:640px){.flow::after{content:none}}
+.hero .wrap{display:block}
+.hero .orow{display:flex;gap:24px;align-items:flex-start;margin-top:8px}
+.hero .orow .obj{flex:1;min-width:0;max-width:none}
+.hero .orow .frame{flex:0 0 260px;width:260px;max-width:none;margin:0;grid-column:auto;grid-row:auto;order:0}
+@media(max-width:780px){.hero .orow{gap:12px}.hero .orow .frame{flex:0 0 128px;width:128px;padding:7px}.hero .orow .obj{padding:10px 12px}.hero .orow .obj p{font-size:.88rem;line-height:1.55}.hero .orow .frame i{width:11px;height:11px}}
+.hero .orow .frame img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top}
 </style>
 </head>
 <body>
@@ -293,9 +324,8 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 <a href="#ask">Ask about me</a>
 <a href="#contact">Contact</a>
 </div>
-<div class="obj"><b>Objective</b><p>Detail-oriented Electronics and Communication Engineering (ECE) graduate with hands-on experience in PCB designing, Embedded Systems, and IoT development. Seeking an entry-level Hardware or Embedded Engineer role to apply skills in schematic capture, PCB layout, and microcontroller programming to build reliable, real-world electronic products.</p></div>
+<div class="orow"><div class="obj"><b>Objective</b><p>Detail-oriented Electronics and Communication Engineering (ECE) graduate with hands-on experience in PCB designing, Embedded Systems, and IoT development. Seeking an entry-level Hardware or Embedded Engineer role to apply skills in schematic capture, PCB layout, and microcontroller programming to build reliable, real-world electronic products.</p></div><div class="frame"><i></i><i></i><i></i><i></i><img src="photo.jpg" alt="Portrait of Muskan Kumari" width="320" height="400"></div></div>
 <div class="btns"><a class="btn p" href="#projects">View projects</a><a class="btn" href="resume.pdf" download>Download resume</a></div>
-<div class="frame ccard"><div class="cc-top"><b>Muskan Kumari</b><em>ECE</em></div><div class="cc-art"><img src="photo.jpg" alt="Portrait of Muskan Kumari" width="320" height="400"></div><div class="cc-class">Embedded Systems &amp; IoT Engineer</div><div class="cc-stats"><div><b>9.10</b><small>CGPA</small></div><div><b>6</b><small>Internships</small></div><div><b>4</b><small>Projects</small></div><div><b>3</b><small>Awards</small></div></div><div class="cc-tags"><em>Arduino</em><em>ESP32</em><em>OrCAD</em><em>Firebase</em></div><div class="cc-foot">Patna, Bihar</div></div>
 </div></header>
 
 <section id="about"><div class="wrap">
@@ -384,6 +414,14 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 </div>
 </div></section>
 
+<section id="extra"><div class="wrap">
+<h2>Extracurricular</h2>
+<p class="labp" style="margin-bottom:18px">Carrom at Purnea College of Engineering.</p>
+<div class="grid xgrid">
+<article class="card xc"><small>18th to 21st December 2023</small><h3>First Position, Carrom (D)</h3><p>Spardha 1.0, Intra College Sports Fest, organised at Purnea College of Engineering, Purnea.</p><div class="vcs"><button type="button" class="vc" data-src="images/cert-carrom-spardha.jpg" data-cap="Spardha 1.0, Intra College Sports Fest: Certificate of Excellence in Carrom">View certificate</button></div></article>
+<article class="card xc"><small>10th to 13th January 2024</small><h3>First Position, Carrom</h3><p>Pratispardha, Divisional Level Inter College Sports Fest, organised by Purnea College of Engineering, Purnea.</p><div class="vcs"><button type="button" class="vc" data-src="images/cert-carrom-pratispardha.jpg" data-cap="Pratispardha, Divisional Level Inter College Sports Fest: Certificate of Excellence in Carrom">View certificate</button></div></article>
+</div></div></section>
+
 <section id="ask"><div class="wrap">
 <h2>Ask about me</h2>
 <div class="card chat">
@@ -391,14 +429,6 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 <div class="log" id="log" aria-live="polite"><div class="m b">Hi! Ask me about Muskan’s education, skills, projects, internships or contact details.</div></div>
 <form id="qf"><input id="q" placeholder="Type a question" aria-label="Your question"><button class="btn p" type="submit">Ask</button></form>
 <div class="sug" id="sug"></div>
-</div></div></section>
-
-<section id="extra"><div class="wrap">
-<h2>Extracurricular</h2>
-<p class="labp" style="margin-bottom:18px">Carrom at Purnea College of Engineering.</p>
-<div class="grid xgrid">
-<article class="card xc"><small>18th to 21st December 2023</small><h3>First Position, Carrom (D)</h3><p>Spardha 1.0, Intra College Sports Fest, organised at Purnea College of Engineering, Purnea.</p><div class="vcs"><button type="button" class="vc" data-src="images/cert-carrom-spardha.jpg" data-cap="Spardha 1.0, Intra College Sports Fest: Certificate of Excellence in Carrom">View certificate</button></div></article>
-<article class="card xc"><small>10th to 13th January 2024</small><h3>First Position, Carrom</h3><p>Pratispardha, Divisional Level Inter College Sports Fest, organised by Purnea College of Engineering, Purnea.</p><div class="vcs"><button type="button" class="vc" data-src="images/cert-carrom-pratispardha.jpg" data-cap="Pratispardha, Divisional Level Inter College Sports Fest: Certificate of Excellence in Carrom">View certificate</button></div></article>
 </div></div></section>
 
 <section id="contact"><div class="wrap">
@@ -461,7 +491,7 @@ document.querySelectorAll('section h2').forEach(h=>h.insertAdjacentHTML('afterbe
 ICN.gh='<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-12 5"/></svg>';
 document.querySelectorAll('.links li').forEach((li,i)=>li.insertAdjacentHTML('afterbegin',`<span class="ic sm" aria-hidden="true">${ICN[['mail','phone','chat','in','gh','pin'][i]]}</span>`));
 $('#tl').insertAdjacentHTML('beforeend',EX.map(([t,d,p,g])=>`<div class="ti card"><small>${d}</small><h3>${t}</h3><p>${p}</p>${g?`<div class="tg">${g.map(x=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}"></button>`).join('')}</div>`:''}${CE[t]?`<button type="button" class="vc" data-src="${CE[t].img}" data-cap="${CE[t].t}, ${CE[t].o}">View certificate</button>`:''}</div>`).join(''));
-$('#pj').innerHTML=PJ.map(([t,d,s,p,f,l],k)=>`<article class="card proj" data-tag="${TG[k]}">${IMGS[t]?`<div class="pg g${IMGS[t].length}">${IMGS[t].map(x=>`<button type="button" class="pth" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}"></button>`).join('')}</div>`:''}<small>${d}</small><h3>${t}</h3><p>${p}</p><div class="flow" style="--n:${f.length}" role="img" aria-label="Work flow: ${f.map(n=>n[0]).join(' to ')}"><b class="fh">Work flow</b>${f.map((n,i)=>`<div class="node" style="--i:${i}"><span class="ic${n[2]=='fp'?' ficon':''}" aria-hidden="true">${ICN[n[2]]}</span><div><b>${n[0]}</b><small>Step ${i+1}: ${n[1]}</small></div></div>`).join('<span class="wire"></span>')}</div><div class="chips" style="margin:0 0 12px">${s.split(', ').map(x=>`<span class="chip">${x}</span>`).join('')}</div><div class="pb"><button class="btn" data-k="${k}" type="button">View details</button>${l?`<a class="btn" href="${l}" target="_blank" rel="noopener">Open live website</a><button class="btn lp" type="button" data-u="${l}">Preview here</button>`:''}</div>${l?`<div class="lpv" hidden></div>`:''}</article>`).join('');
+$('#pj').innerHTML=PJ.map(([t,d,s,p,f,l],k)=>`<article class="card proj" data-tag="${TG[k]}"><small>${d}</small><h3>${t}</h3><p>${p}</p>${IMGS[t]?`<div class="pg g${IMGS[t].length}">${IMGS[t].map(x=>`<button type="button" class="pth" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}"></button>`).join('')}</div>`:''}<div class="flow" style="--n:${f.length}" role="img" aria-label="Work flow: ${f.map(n=>n[0]).join(' to ')}"><b class="fh">Work flow</b><div class="fr">${f.map((n,i)=>`<div class="node" style="--i:${i}"><span class="ic${n[2]=='fp'?' ficon':''}" aria-hidden="true">${ICN[n[2]]}</span><div><b>${n[0]}</b><small>Step ${i+1}: ${n[1]}</small></div></div>`).join('<span class="wire"></span>')}</div></div><div class="chips" style="margin:0 0 12px">${s.split(', ').map(x=>`<span class="chip">${x}</span>`).join('')}</div><div class="pb"><button class="btn" data-k="${k}" type="button">View details</button>${l?`<a class="btn" href="${l}" target="_blank" rel="noopener">Open live website</a><button class="btn lp" type="button" data-u="${l}">Preview here</button>`:''}</div>${l?`<div class="lpv" hidden></div>`:''}</article>`).join('');
 /* nav */
 $('#mb').onclick=e=>{const o=$('#menu').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
 $('#menu').onclick=()=>{$('#menu').classList.remove('open');$('#mb').setAttribute('aria-expanded',false)};
