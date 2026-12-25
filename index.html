@@ -228,17 +228,55 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 .cc{display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s}.cc:hover{transform:translateY(-4px);box-shadow:0 8px 26px rgba(181,123,255,.25)}
 .cc .pth img{height:190px;object-position:top}.cc small{color:var(--gold);font-family:var(--hd)}.cc h3{font-size:1.02rem}.cc p{color:var(--mut);font-size:.9rem;margin:0}
 .vc{margin-top:10px;background:none;border:1px solid var(--cy);color:var(--cy);border-radius:6px;padding:4px 14px;cursor:pointer;font:600 .85rem var(--hd)}.vc:hover{background:var(--cy);color:#12062a}
+
+.ccard{max-width:330px;padding:12px;border-radius:16px;background:linear-gradient(160deg,#2a1457,#170d2e 55%,#2d1d54);border:2px solid var(--gold);box-shadow:0 0 44px rgba(181,123,255,.35);position:relative;overflow:hidden}
+.ccard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.13) 50%,transparent 65%);transform:translateX(-100%);animation:shine 6s ease-in-out infinite}
+@keyframes shine{55%,100%{transform:translateX(100%)}}
+.cc-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--hd);margin-bottom:8px}.cc-top b{font-size:1.1rem}.cc-top em{font-style:normal;color:#12062a;background:var(--gold);border-radius:99px;padding:0 10px;font-weight:700;font-size:.8rem}
+.cc-art{border:2px solid var(--cy);border-radius:10px;overflow:hidden}.cc-art img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:0}
+.cc-class{margin:10px 0 8px;text-align:center;font:600 .95rem var(--hd);color:var(--gold)}
+.cc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cc-stats div{text-align:center;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:8px;padding:6px 2px}.cc-stats b{display:block;font:700 1.15rem var(--hd);color:var(--cy)}.cc-stats small{color:var(--mut);font-size:.66rem}
+.cc-tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}.cc-tags em{font-style:normal;font-size:.75rem;border:1px solid var(--cy);color:var(--tx);border-radius:99px;padding:0 9px}
+.cc-foot{margin-top:8px;text-align:center;color:var(--mut);font-size:.75rem}
+@media(max-width:780px){.hero .ccard{max-width:300px}}
+.agrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ac{position:relative;display:flex;gap:16px;align-items:flex-start;padding:26px 22px;border-radius:14px;background:linear-gradient(150deg,rgba(240,194,90,.16),rgba(23,13,46,.92) 55%);border:1px solid var(--gold);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.ac:hover{transform:translateY(-5px);box-shadow:0 10px 34px rgba(240,194,90,.28)}
+.ac.first{grid-column:1/-1;padding:32px 26px;box-shadow:0 0 36px rgba(240,194,90,.22)}.ac.first h3{font-size:clamp(1.3rem,3.4vw,1.8rem)}
+.ac .ai{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#c98a1c);color:#12062a;box-shadow:0 0 20px rgba(240,194,90,.55)}.ac .ai svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ac h3{font-size:1.15rem;margin-bottom:4px}.ac .ao{color:var(--gold);font:600 .92rem var(--hd);margin:0 0 6px}.ac p{color:var(--mut);margin:0;font-size:.95rem}
+.ac .ar{position:absolute;top:0;right:0;background:var(--gold);color:#12062a;font:700 .9rem var(--hd);padding:2px 16px 2px 22px;border-bottom-left-radius:14px}
+#pj.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:4px 2px 16px;scrollbar-color:var(--cy) var(--line)}
+#pj .proj{flex:0 0 min(370px,86vw);scroll-snap-align:start}
+.pbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}.pbar .pf{margin-bottom:0}
+.pnav{display:flex;gap:8px}.pnav button{background:none;border:1px solid var(--cy);color:var(--cy);padding:6px 16px;border-radius:99px;font:600 .9rem var(--hd);cursor:pointer}.pnav button:hover{background:var(--cy);color:#12062a}
+.phint{color:var(--mut);font-size:.85rem;margin:0 0 8px}
+.qs{padding:90px 20px 100px;text-align:center}
+.qbox{max-width:760px;margin:auto;position:relative;padding:10px 10px 0}
+.qm{display:block;font:700 6rem/0.6 var(--hd);color:var(--cy);opacity:.5;height:46px}
+.qt{font:600 clamp(1.4rem,4vw,2.2rem)/1.35 var(--hd);min-height:5.4em;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+.qa{color:var(--gold);font:600 1rem var(--hd);margin-top:8px;transition:opacity .5s}
+.qbox.fade .qt,.qbox.fade .qa{opacity:0}
+.qd{display:flex;justify-content:center;gap:10px;margin-top:22px}.qd button{width:10px;height:10px;border-radius:50%;border:1px solid var(--cy);background:none;padding:0;cursor:pointer}.qd button.on{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+
+#pj.grid{display:grid;grid-template-columns:1fr;overflow:visible;scroll-snap-type:none;gap:24px;padding:0}
+#pj .proj{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,310px);column-gap:26px;align-content:start}
+#pj .proj>*{grid-column:1}#pj .proj>.flow{grid-column:2;grid-row:1/span 8;align-self:start;margin-top:0}
+.pg.g1 .pth img{height:230px}.g3 .pth img{height:120px}
+@media(max-width:860px){#pj .proj{display:flex;flex-direction:column}.pg.g1 .pth img{height:190px}.g3 .pth img{height:96px}}
+.vcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vcs .vc{margin-top:0}
+.xgrid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.xc{display:flex;flex-direction:column;gap:6px}.xc small{color:var(--gold);font-family:var(--hd)}.xc h3{font-size:1.1rem}.xc p{color:var(--mut);font-size:.93rem;margin:0}
+.lpv{margin-top:14px}.lpv iframe{width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}.lpv p{font-size:.85rem;color:var(--mut);margin:8px 0 0}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
-<a class="brand" href="#top">Muskan Kumari<i></i></a>
+<a class="brand" href="#top">Muskan Kumari</a>
 <button id="mb" aria-expanded="false" aria-controls="menu">Menu</button>
 <ul id="menu">
-<li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a>
-<a href="#certificates">Certificates</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#projects">Projects</a></li><li><a href="#lab">Live Lab</a></li><li><a href="#ask">Ask</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#about">About</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#lab">Live Lab</a></li><li><a href="#ask">Ask</a></li><li><a href="#contact">Contact</a></li>
 </ul></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -247,6 +285,7 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 <div class="role" id="role" aria-live="off"><span id="typed"></span><b aria-hidden="true"></b></div>
 <div class="quick">
 <a href="#about">About</a>
+<a href="#achievements">Achievements</a>
 <a href="#skills">Skills</a>
 <a href="#experience">Experience</a>
 <a href="#projects">Projects</a>
@@ -256,7 +295,7 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 </div>
 <div class="obj"><b>Objective</b><p>Detail-oriented Electronics and Communication Engineering (ECE) graduate with hands-on experience in PCB designing, Embedded Systems, and IoT development. Seeking an entry-level Hardware or Embedded Engineer role to apply skills in schematic capture, PCB layout, and microcontroller programming to build reliable, real-world electronic products.</p></div>
 <div class="btns"><a class="btn p" href="#projects">View projects</a><a class="btn" href="resume.pdf" download>Download resume</a></div>
-<div class="frame"><i></i><i></i><i></i><i></i><img src="photo.jpg" alt="Portrait of Muskan Kumari" width="320" height="400"><span>ECE, Patna</span></div>
+<div class="frame ccard"><div class="cc-top"><b>Muskan Kumari</b><em>ECE</em></div><div class="cc-art"><img src="photo.jpg" alt="Portrait of Muskan Kumari" width="320" height="400"></div><div class="cc-class">Embedded Systems &amp; IoT Engineer</div><div class="cc-stats"><div><b>9.10</b><small>CGPA</small></div><div><b>6</b><small>Internships</small></div><div><b>4</b><small>Projects</small></div><div><b>3</b><small>Awards</small></div></div><div class="cc-tags"><em>Arduino</em><em>ESP32</em><em>OrCAD</em><em>Firebase</em></div><div class="cc-foot">Patna, Bihar</div></div>
 </div></header>
 
 <section id="about"><div class="wrap">
@@ -272,13 +311,15 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 <div class="stat"><b data-n="9.10" data-d="2">0</b><span>B.Tech CGPA</span></div>
 <div class="stat"><b data-n="3">0</b><span>Awards</span></div>
 </div>
-<div class="card"><h3 style="margin-bottom:12px">Achievements</h3>
-<ul class="ach">
-<li>University topper in ECE at Bihar Engineering University. Received a tablet, memento and medal for First Rank from Hon’ble Minister of DSTTE Bihar, Smt. Shila Kumari.</li>
-<li>1st position at the District-Level Science Exhibition, Purnea, awarded by the Hon’ble District Magistrate (DM), Purnea.</li>
-<li>1st rank in academics in all three years of the Diploma programme.</li>
-</ul></div>
 </div></section>
+
+<section id="achievements"><div class="wrap">
+<h2>Achievements</h2>
+<div class="agrid">
+<article class="ac first"><span class="ar">1st</span><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span><div><h3>University Topper, Electronics and Communication Engineering</h3><p class="ao">Bihar Engineering University</p><p>Secured the First Rank in ECE and received a tablet, a memento and a medal from the Hon’ble Minister of DSTTE Bihar, Smt. Shila Kumari.</p></div></article>
+<article class="ac"><span class="ar">1st</span><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span><div><h3>District Level Science Fair 2025, Purnea</h3><p class="ao">First Position, Project Demonstration</p><p>Organised by the Art, Culture and Youth Department, Government of Bihar, Purnea College of Engineering and the district administration. Awarded by the Hon’ble District Magistrate (DM), Purnea.</p><div class="vcs"><button type="button" class="vc" data-src="images/cert-science.jpg" data-cap="District Level Science Fair 2025, Purnea: certificate of First Position">View certificate</button></div></div></article>
+<article class="ac"><span class="ar">1st</span><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span><div><h3>Academic Rank 1, all three years</h3><p class="ao">Diploma in Electronics Engineering</p><p>Held the First Rank in academics in every year of the Diploma programme. Received the Medha Protsahan Puraskar (merit award) from Government Women’s Polytechnic, Patna.</p><div class="vcs"><button type="button" class="vc" data-src="images/cert-diploma-2022.jpg" data-cap="Medha Protsahan Puraskar, Government Women’s Polytechnic, Patna (2020-21)">View certificate 2020-21</button><button type="button" class="vc" data-src="images/cert-diploma-2023.jpg" data-cap="Medha Protsahan Puraskar, Government Women’s Polytechnic, Patna (2023)">View certificate 2023</button></div></div></article>
+</div></div></section>
 
 <section id="skills"><div class="wrap">
 <h2>Skills</h2>
@@ -290,15 +331,9 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 <div class="tl" id="tl"><div class="fill" id="fill"></div></div>
 </div></section>
 
-<section id="certificates"><div class="wrap">
-<h2>Certificates</h2>
-<p class="labp" style="margin-bottom:18px">Tap a certificate to see it full size.</p>
-<div class="grid cgrid" id="cg"></div>
-</div></section>
-
 <section id="projects"><div class="wrap">
 <h2>Projects</h2>
-<div class="pf" id="pf"><button class="on" data-f="All" type="button">All</button><button data-f="IoT" type="button">IoT</button><button data-f="Embedded" type="button">Embedded</button></div>
+<div class="pbar"><div class="pf" id="pf"><button class="on" data-f="All" type="button">All</button><button data-f="IoT" type="button">IoT</button><button data-f="Embedded" type="button">Embedded</button></div></div>
 <div class="grid" id="pj"></div>
 <dialog id="dlg" aria-label="Project details"><button class="x" id="dx" type="button" aria-label="Close">Close</button><div id="dbody"></div></dialog>
 </div></section>
@@ -358,6 +393,14 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 <div class="sug" id="sug"></div>
 </div></div></section>
 
+<section id="extra"><div class="wrap">
+<h2>Extracurricular</h2>
+<p class="labp" style="margin-bottom:18px">Carrom at Purnea College of Engineering.</p>
+<div class="grid xgrid">
+<article class="card xc"><small>18th to 21st December 2023</small><h3>First Position, Carrom (D)</h3><p>Spardha 1.0, Intra College Sports Fest, organised at Purnea College of Engineering, Purnea.</p><div class="vcs"><button type="button" class="vc" data-src="images/cert-carrom-spardha.jpg" data-cap="Spardha 1.0, Intra College Sports Fest: Certificate of Excellence in Carrom">View certificate</button></div></article>
+<article class="card xc"><small>10th to 13th January 2024</small><h3>First Position, Carrom</h3><p>Pratispardha, Divisional Level Inter College Sports Fest, organised by Purnea College of Engineering, Purnea.</p><div class="vcs"><button type="button" class="vc" data-src="images/cert-carrom-pratispardha.jpg" data-cap="Pratispardha, Divisional Level Inter College Sports Fest: Certificate of Excellence in Carrom">View certificate</button></div></article>
+</div></div></section>
+
 <section id="contact"><div class="wrap">
 <h2>Contact</h2>
 <div class="ct">
@@ -379,16 +422,17 @@ pre.json{background:#0b0618;border:1px solid var(--line);border-radius:6px;paddi
 </form>
 </div></div></section>
 
+<section id="quotes" class="qs"><div class="wrap"><div class="qbox" aria-live="polite"><span class="qm" aria-hidden="true">“</span><p class="qt" id="qt"></p><p class="qa" id="qa"></p><div class="qd" id="qd"></div></div></div></section>
+
 <dialog id="lb" aria-label="Photo"><button class="x" id="lbx" type="button">Close</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
 <footer>
 <svg viewBox="0 0 700 70" fill="none" stroke="#b57bff" stroke-width="2" aria-hidden="true"><path d="M0 35h120l20-20h90l20 20h110l20 20h90l20-20h110" opacity=".6"/><path d="M0 55h200l15-15M480 55h220" stroke="#2d1d54"/><circle cx="140" cy="15" r="5" fill="#f0c25a" stroke="none"/><circle cx="350" cy="35" r="5" fill="#f0c25a" stroke="none"/><circle cx="560" cy="55" r="5" fill="#f0c25a" stroke="none"/><rect x="320" y="22" width="60" height="26" rx="3" fill="#170d2e"/></svg>
-© 2026 Muskan Kumari. Electronics and Communication Engineer, Patna.
+© 2026 Muskan Kumari. All rights reserved.
 </footer>
 
 <script>
 const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* data */
-const PCB=[["images/pcb-1.jpg","PCB layout with transformer and battery connectors"],["images/pcb-2.jpg","PCB layout with resistors, a diode and connectors"],["images/pcb-3.jpg","PCB layout of a resistor network with connectors"]];
 const CERTS=[
 {t:"Training Certificate, Patna Smart City Limited",o:"Patna Smart City Limited",d:"01.12.2025 to 31.12.2025",x:"Internship and training at the Integrated Command & Control Center (ICCC), the Integrated Solid Waste Management System (ISWM) and Automation of Pump by IIT Delhi.",img:"images/cert-pscl.jpg",ex:"Intern, Patna Smart City Limited"},
 {t:"Offline Vocational Training on EV Technology",o:"InternBee (Dooraway Technologies Pvt. Ltd.), with Blue Cold Refrigration Pvt. Ltd.",d:"01 June 2025 to 28 June 2025 (4 weeks)",x:"EV project covering components, battery systems and the future scope of EV technology. Scored 97% in the final assessment and was recognised as one of the top performers.",img:"images/cert-internbee.jpg",ex:"Electric Vehicle Training Intern, Internbee"},
@@ -397,7 +441,7 @@ const CERTS=[
 {t:"Industrial Training and Internship on Embedded Systems & IoT",o:"NIELIT Patna Centre",d:"14.03.2022 to 15.04.2022 (4 weeks)",x:"Embedded systems and IoT, microcontrollers, sensors, Arduino programming, interfacing of sensors and peripherals, IoT connectivity solutions and Bluetooth.",img:"images/cert-niel-iot.jpg",ex:"Embedded Systems & IoT Intern, NIELIT Patna"}];
 const CE={};CERTS.forEach(c=>CE[c.ex]=c);
 const SK=[["Embedded & IoT",["Arduino","NodeMCU (ESP8266)","ESP32-CAM","Ultrasonic sensor","MQ135 sensor","Sensor interfacing"]],["PCB Design",["OrCAD schematic design","Component placement","Routing","DRC","Gerber generation"]],["Cloud & Web",["Firebase Realtime Database","Firestore","Firebase Storage","Firebase Hosting","Real-time dashboards","Blynk"]],["Programming & Tools",["C","OOPS concepts","VS Code","Role-based web applications"]],["Core Exposure",["Smart city monitoring systems","GIS","Environmental sensors"]],["Soft Skills",["Communication","Leadership","Teamwork","Quick learning"]]];
-const EX=[["IoT Intern, Uniconverge Technologies","Jan 2026 (4 weeks)","Developed Arduino and ESP32 based IoT prototypes with sensor interfacing. Worked on cloud data visualisation and remote monitoring of sensor data."],["Intern, Patna Smart City Limited","Dec 2025 (4 weeks)","Observed ICCC operations, CCTV surveillance and centralised monitoring of smart-city infrastructure. Gained exposure to GIS monitoring, environmental sensors, smart parking, public infrastructure and the ISWM system."],["Electric Vehicle Training Intern, Internbee","Jun 2025 (4 weeks)","Studied electric vehicle technologies, battery systems and the role of IoT in EV applications."],["Salesforce Developer Virtual Intern, SmartInternz","Dec 2023 to Jan 2024","Covered Salesforce fundamentals, Flows, security, Apex, testing, Lightning Web Components and APIs."],["PCB Designing Intern, NIELIT Patna","Dec 2022 (4 weeks)","Learned schematic design and PCB layout in OrCAD, including component placement and routing. Practised Design Rule Checks (DRC) and Gerber file generation.",PCB],["Embedded Systems & IoT Intern, NIELIT Patna","Mar 2022 (4 weeks)","Worked with microcontrollers and sensors to build real-time monitoring prototypes. Practised sensor interfacing and basic hardware and software integration for IoT applications."]];
+const EX=[["IoT Intern, Uniconverge Technologies","Jan 2026 (4 weeks)","Developed Arduino and ESP32 based IoT prototypes with sensor interfacing. Worked on cloud data visualisation and remote monitoring of sensor data."],["Intern, Patna Smart City Limited","Dec 2025 (4 weeks)","Observed ICCC operations, CCTV surveillance and centralised monitoring of smart-city infrastructure. Gained exposure to GIS monitoring, environmental sensors, smart parking, public infrastructure and the ISWM system."],["Electric Vehicle Training Intern, Internbee","Jun 2025 (4 weeks)","Studied electric vehicle technologies, battery systems and the role of IoT in EV applications."],["Salesforce Developer Virtual Intern, SmartInternz","Dec 2023 to Jan 2024","Covered Salesforce fundamentals, Flows, security, Apex, testing, Lightning Web Components and APIs."],["PCB Designing Intern, NIELIT Patna","Dec 2022 (4 weeks)","Learned schematic design and PCB layout in OrCAD, including component placement and routing. Practised Design Rule Checks (DRC) and Gerber file generation."],["Embedded Systems & IoT Intern, NIELIT Patna","Mar 2022 (4 weeks)","Worked with microcontrollers and sensors to build real-time monitoring prototypes. Practised sensor interfacing and basic hardware and software integration for IoT applications."]];
 const PJ=[["EcoBin: Smart Waste Ecosystem","May 2026","ESP8266, ESP32-CAM, ultrasonic sensors, Firebase, web dashboard","Monitors bin fill levels and gives visual monitoring. Sensor data goes to Firebase and a dashboard shows bin status, alerts and location information. AI-integrated route planning supports efficient waste collection.",[["Ultrasonic + ESP32-CAM","Sensing","sensor"],["ESP8266","Microcontroller","chip"],["Firebase","Cloud","cloud"],["Dashboard + route plan","Output","dash"]],"https://ecobin-12da9.web.app"],
 ["Fingerprint-Based Electronic Voting System","Oct 2025","Arduino Nano, R307 fingerprint scanner, LCD, EEPROM","Authenticates each voter by fingerprint and enforces one person, one vote. Voting records are stored in EEPROM to prevent duplicate voting.",[["Voter presses finger","Touch the scanner","fp"],["R307 scanner","Fingerprint reading","sensor"],["Arduino Nano","Authentication","chip"],["EEPROM","Vote record, blocks duplicates","mem"],["LCD","Display","lcd"]]],
 ["IoT-Based Weather Reporting System","Mar 2023","ESP8266, DHT11, BMP180, MQ135, Blynk","A real-time weather and air-quality monitor. The ESP8266 uploads DHT11, BMP180 and MQ135 readings to Blynk Cloud for dashboard visualisation.",[["DHT11 / BMP180 / MQ135","Sensing","sensor"],["ESP8266","Microcontroller","chip"],["Blynk Cloud","Cloud","cloud"],["Dashboard","Output","dash"]]],
@@ -408,16 +452,16 @@ const TG=["IoT","Embedded","IoT","IoT"];
 const IMGS={"Fingerprint-Based Electronic Voting System":[["images/voting.jpg","Fingerprint voting system prototype with Arduino Nano, R307 fingerprint reader, LCD, buzzer and push buttons"]],"IoT-Based Weather Reporting System":[["images/weather.jpg","IoT weather monitor prototype with NodeMCU (ESP8266), DHT11, BMP180, MQ-135 and an LCD"]],"Smart Crop Monitoring System":[["images/crop.jpg","Smart Crop Monitoring model with ESP8266 (NodeMCU), relay module, water pump, soil moisture sensor and LCD display"]],"EcoBin: Smart Waste Ecosystem":[["images/ecobin-bin.jpg","EcoBin prototype with the sensor unit mounted above the bin"],["images/ecobin-sensor.jpg","Sensor unit with ultrasonic sensors and a gas sensor"],["images/ecobin-prototype.jpg","Prototype wiring with NodeMCU (ESP-12E) and HC-SR04 ultrasonic sensors"]]};
 const ICN={fp:'<svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v2"/><path d="M12 6a5 5 0 0 0-5 5v3a6 6 0 0 1-1 3"/><path d="M12 9a2 2 0 0 0-2 2v3a9 9 0 0 1-1.5 4.5"/><path d="M12 12v3a12 12 0 0 1-1 4"/><path d="M15 11a3 3 0 0 0-1-2"/><path d="M17 12v2a10 10 0 0 1-1.5 5"/><path d="M20 11a8 8 0 0 0-3-6.2"/></svg>',sensor:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"/></svg>',chip:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',cloud:'<svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.2 4.2 0 0 1 17.5 18z"/></svg>',dash:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg>',mem:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>',lcd:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10h4M7 14h8"/></svg>',relay:'<svg viewBox="0 0 24 24"><path d="M3 12h6l6-5M15 12h6"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/></svg>',drop:'<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>'};
 Object.assign(ICN,{pcb:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.2"/><circle cx="16" cy="15" r="1.2"/><path d="M9.2 9H14l2 2v2.8"/></svg>',code:'<svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6"/></svg>',grad:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>',brief:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>',folder:'<svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',flask:'<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4A1.5 1.5 0 0 0 19.5 19L14 9V3M7.5 15h9"/></svg>',chat:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 21 12z"/></svg>',mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',in:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.500v.01M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>'});
-ICN.cert='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5"/></svg>';
-$('#cg').innerHTML=CERTS.map(c=>`<article class="card cc"><button type="button" class="pth" data-src="${c.img}" data-cap="${c.t}, ${c.o}"><img src="${c.img}" alt="Certificate: ${c.t}" loading="lazy"></button><small>${c.d}</small><h3>${c.t}</h3><p>${c.o}</p><p>${c.x}</p></article>`).join('');
+ICN.trophy='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>';
+ICN.medal='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7 21l5-3 5 3-2-7.5"/></svg>';
 const SI={"Embedded & IoT":"chip","PCB Design":"pcb","Cloud & Web":"cloud","Programming & Tools":"code","Core Exposure":"dash","Soft Skills":"users"};
 $('#sk').innerHTML=SK.map(([t,c])=>`<div class="card sk"><div class="skh"><span class="ic" aria-hidden="true">${ICN[SI[t]]}</span><h3>${t}</h3></div><div class="chips">${c.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');
-const HI={about:'grad',skills:'chip',experience:'brief',certificates:'cert',projects:'folder',lab:'flask',ask:'chat',contact:'mail'};
+const HI={extra:'medal',about:'grad',achievements:'trophy',skills:'chip',experience:'brief',certificates:'cert',projects:'folder',lab:'flask',ask:'chat',contact:'mail'};
 document.querySelectorAll('section h2').forEach(h=>h.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true">${ICN[HI[h.closest('section').id]]}</span>`));
 ICN.gh='<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-12 5"/></svg>';
 document.querySelectorAll('.links li').forEach((li,i)=>li.insertAdjacentHTML('afterbegin',`<span class="ic sm" aria-hidden="true">${ICN[['mail','phone','chat','in','gh','pin'][i]]}</span>`));
-$('#tl').insertAdjacentHTML('beforeend',EX.map(([t,d,p,g])=>`<div class="ti card"><small>${d}</small><h3>${t}</h3><p>${p}</p>${g?`<div class="tg">${g.map(x=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}" loading="lazy"></button>`).join('')}</div>`:''}${CE[t]?`<button type="button" class="vc" data-src="${CE[t].img}" data-cap="${CE[t].t}, ${CE[t].o}">View certificate</button>`:''}</div>`).join(''));
-$('#pj').innerHTML=PJ.map(([t,d,s,p,f,l],k)=>`<article class="card proj" data-tag="${TG[k]}">${IMGS[t]?`<div class="pg g${IMGS[t].length}">${IMGS[t].map(x=>`<button type="button" class="pth" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}" loading="lazy"></button>`).join('')}</div>`:''}<small>${d}</small><h3>${t}</h3><p>${p}</p><div class="flow" style="--n:${f.length}" role="img" aria-label="Work flow: ${f.map(n=>n[0]).join(' to ')}"><b class="fh">Work flow</b>${f.map((n,i)=>`<div class="node" style="--i:${i}"><span class="ic${n[2]=='fp'?' ficon':''}" aria-hidden="true">${ICN[n[2]]}</span><div><b>${n[0]}</b><small>Step ${i+1}: ${n[1]}</small></div></div>`).join('<span class="wire"></span>')}</div><div class="chips" style="margin:0 0 12px">${s.split(', ').map(x=>`<span class="chip">${x}</span>`).join('')}</div><div class="pb"><button class="btn" data-k="${k}" type="button">View details</button>${l?`<a class="btn" href="${l}" target="_blank" rel="noopener">Live project</a>`:''}</div></article>`).join('');
+$('#tl').insertAdjacentHTML('beforeend',EX.map(([t,d,p,g])=>`<div class="ti card"><small>${d}</small><h3>${t}</h3><p>${p}</p>${g?`<div class="tg">${g.map(x=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}"></button>`).join('')}</div>`:''}${CE[t]?`<button type="button" class="vc" data-src="${CE[t].img}" data-cap="${CE[t].t}, ${CE[t].o}">View certificate</button>`:''}</div>`).join(''));
+$('#pj').innerHTML=PJ.map(([t,d,s,p,f,l],k)=>`<article class="card proj" data-tag="${TG[k]}">${IMGS[t]?`<div class="pg g${IMGS[t].length}">${IMGS[t].map(x=>`<button type="button" class="pth" data-src="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}"></button>`).join('')}</div>`:''}<small>${d}</small><h3>${t}</h3><p>${p}</p><div class="flow" style="--n:${f.length}" role="img" aria-label="Work flow: ${f.map(n=>n[0]).join(' to ')}"><b class="fh">Work flow</b>${f.map((n,i)=>`<div class="node" style="--i:${i}"><span class="ic${n[2]=='fp'?' ficon':''}" aria-hidden="true">${ICN[n[2]]}</span><div><b>${n[0]}</b><small>Step ${i+1}: ${n[1]}</small></div></div>`).join('<span class="wire"></span>')}</div><div class="chips" style="margin:0 0 12px">${s.split(', ').map(x=>`<span class="chip">${x}</span>`).join('')}</div><div class="pb"><button class="btn" data-k="${k}" type="button">View details</button>${l?`<a class="btn" href="${l}" target="_blank" rel="noopener">Open live website</a><button class="btn lp" type="button" data-u="${l}">Preview here</button>`:''}</div>${l?`<div class="lpv" hidden></div>`:''}</article>`).join('');
 /* nav */
 $('#mb').onclick=e=>{const o=$('#menu').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
 $('#menu').onclick=()=>{$('#menu').classList.remove('open');$('#mb').setAttribute('aria-expanded',false)};
@@ -462,7 +506,8 @@ const KB=[[["education","study","degree","college","university","cgpa","btech","
 [["ev","electric","vehicle","battery","internbee"],"At Internbee (Jun 2025) Muskan studied electric vehicle technologies, battery systems and the role of IoT in EV applications."],
 [["smart city","icc","gis","cctv","parking"],"At Patna Smart City Limited (Dec 2025) she observed ICCC operations, CCTV surveillance and centralised monitoring, and saw GIS monitoring, environmental sensors, smart parking and the ISWM system."],
 [["available","open to work","join","fresher","entry"],"Muskan is seeking an entry-level Hardware or Embedded Engineer role. Use the contact section to reach her."],
-[["certificate","certificates","proof"],"Muskan has certificates for the Salesforce Developer Virtual Internship (SmartInternz), NIELIT Patna trainings in PCB designing and in Embedded Systems & IoT, and the Patna Smart City Limited training. See the Certificates section."],
+[["certificate","certificates","proof"],"Muskan has certificates for the Salesforce Developer Virtual Internship (SmartInternz), NIELIT Patna trainings in PCB designing and in Embedded Systems & IoT, and the Patna Smart City Limited training. Use the View certificate buttons in the Experience and Achievements sections."],
+[["carrom","sports","sport","extracurricular","hobby","hobbies","game"],"Muskan plays carrom. She won First Position at Spardha 1.0, the intra college sports fest (December 2023), and at Pratispardha, the divisional level inter college sports fest (January 2024), both at Purnea College of Engineering."],
 [["resume","cv"],"Use the Download resume button at the top of the page to get her resume as a PDF."],
 [["github","repository","repo"],"Muskan’s GitHub profile is github.com/Muskanece. You can also see her work in the projects section."],
 [["hello","hi","hey"],"Hello! Ask me about Muskan’s education, skills, projects or internships."]];
@@ -477,13 +522,15 @@ $('#cf').onsubmit=async e=>{e.preventDefault();const f=e.target,st=$('#st');if(f
 
 /* project filters + details */
 $('#pf').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#pf button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('#pj .proj').forEach(c=>c.hidden=b.dataset.f!='All'&&c.dataset.tag!=b.dataset.f)};
-$('#pj').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=+b.dataset.k,[t,d,st,p,f,l]=PJ[k],card=b.closest('.proj'),g=IMGS[t]||[];$('#dbody').innerHTML=`<small class="dd">${d}</small><h3>${t}</h3><p>${p}</p><b class="dh">Components</b><div class="chips">${st.split(', ').map(x=>`<span class="chip">${x}</span>`).join('')}</div>${g.length?`<b class="dh">Photos</b><div class="gal">${g.map(x=>`<figure><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div>`:''}<b class="dh">Work flow</b>`;$('#dbody').append(card.querySelector('.flow').cloneNode(true));if(l)$('#dbody').insertAdjacentHTML('beforeend',`<p><a class="btn" href="${l}" target="_blank" rel="noopener">Live project</a></p>`);$('#dlg').showModal()});
+$('#pj').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=+b.dataset.k,[t,d,st,p,f,l]=PJ[k],card=b.closest('.proj'),g=IMGS[t]||[];$('#dbody').innerHTML=`<small class="dd">${d}</small><h3>${t}</h3><p>${p}</p><b class="dh">Components</b><div class="chips">${st.split(', ').map(x=>`<span class="chip">${x}</span>`).join('')}</div>${g.length?`<b class="dh">Photos</b><div class="gal">${g.map(x=>`<figure><img src="${x[0]}" alt="${x[1]}"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div>`:''}<b class="dh">Work flow</b>`;$('#dbody').append(card.querySelector('.flow').cloneNode(true));if(l)$('#dbody').insertAdjacentHTML('beforeend',`<p><a class="btn" href="${l}" target="_blank" rel="noopener">Live project</a></p>`);$('#dlg').showModal()});
 $('#pj').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)lbox(b.dataset.src,b.dataset.cap)});
+$('#pj').addEventListener('click',e=>{const b=e.target.closest('button.lp');if(!b)return;const box=b.closest('.proj').querySelector('.lpv'),u=b.dataset.u;if(box.hidden){box.innerHTML=`<iframe src="${u}" title="Live website of the project" referrerpolicy="no-referrer"></iframe><p>If the page does not load here, <a href="${u}" target="_blank" rel="noopener">open the live website in a new tab</a>.</p>`;box.hidden=false;b.textContent='Hide preview'}else{box.hidden=true;box.innerHTML='';b.textContent='Preview here'}});
 $('#dx').onclick=()=>$('#dlg').close();
 $('#dlg').addEventListener('click',e=>{if(e.target==$('#dlg'))$('#dlg').close()});
 /* photo lightbox */
 function lbox(src,cap){$('#lbi').src=src;$('#lbi').alt=cap;$('#lbc').textContent=cap;$('#lb').showModal()}
-$('#cg').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)lbox(b.dataset.src,b.dataset.cap)});
+$('#achievements').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)lbox(b.dataset.src,b.dataset.cap)});
+$('#extra').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)lbox(b.dataset.src,b.dataset.cap)});
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)lbox(b.dataset.src,b.dataset.cap)});
 $('#dbody').addEventListener('click',e=>{const i=e.target.closest('.gal img');if(i)lbox(i.src,i.alt)});
 $('#lbx').onclick=()=>$('#lb').close();$('#lb').addEventListener('click',e=>{if(e.target==$('#lb'))$('#lb').close()});
@@ -508,6 +555,17 @@ crop();
 /* progress bar, copy email */
 addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
 $('#cpy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('mk4335601@gmail.com');b.textContent='Copied'}catch{const t=document.createElement('textarea');t.value='mk4335601@gmail.com';document.body.append(t);t.select();try{document.execCommand('copy');b.textContent='Copied'}catch{b.textContent='Copy failed'}t.remove()}setTimeout(()=>b.textContent='Copy',1800)};
+
+/* closing quotes */
+const QUOTES=[["Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.","Antoine de Saint-Exupéry"],["My favorite programming language is solder.","Bob Pease"],["What I cannot create, I do not understand.","Richard Feynman"],["A good board is a quiet board: every trace has a reason and nothing is left to chance.","PCB design"],["Firmware gives hardware a voice. Sensors give it senses.","Embedded systems"]];
+let qi=0,qT=null;
+$('#qd').innerHTML=QUOTES.map((q,i)=>`<button type="button" aria-label="Quote ${i+1}"></button>`).join('');
+function showQ(i,anim){const box=document.querySelector('.qbox'),set=()=>{qi=i;$('#qt').textContent=QUOTES[i][0];$('#qa').textContent=QUOTES[i][1];document.querySelectorAll('#qd button').forEach((b,j)=>b.classList.toggle('on',j==i));box.classList.remove('fade')};if(anim&&!rm){box.classList.add('fade');setTimeout(set,450)}else set()}
+$('#qd').onclick=e=>{const b=e.target.closest('button');if(!b)return;showQ([...b.parentNode.children].indexOf(b),true);clearInterval(qT)};
+showQ(0,false);if(!rm)qT=setInterval(()=>showQ((qi+1)%QUOTES.length,true),7000);
+/* project scroller + broken image fallback */
+
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName=='IMG'&&!i.dataset.fb){const s=i.getAttribute('src')||'';if(/^images\//.test(s)){i.dataset.fb=1;i.src=s.replace('images/','')}}},true);
 /* circuit background */
 const cv=$('#bg'),cx=cv.getContext('2d');let P=[];
 function build(){const W=cv.width=innerWidth,H=cv.height=innerHeight,g=48,D=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];P=[];for(let i=0,n=Math.round(W*H/36000);i<n;i++){let x=Math.round(Math.random()*W/g)*g,y=Math.round(Math.random()*H/g)*g,d=Math.floor(Math.random()*8);const pts=[[x,y]],sl=[];let len=0;for(let s=0,m=4+Math.floor(Math.random()*4);s<m;s++){d=(d+(Math.random()<.5?1:7))%8;const l=(1+Math.floor(Math.random()*3))*g,nx=x+D[d][0]*l,ny=y+D[d][1]*l,a=Math.hypot(nx-x,ny-y);x=nx;y=ny;pts.push([x,y]);sl.push(a);len+=a}P.push({pts,sl,len,t:Math.random()*len,v:.5+Math.random()*.7})}}
